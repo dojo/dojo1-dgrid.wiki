@@ -1,0 +1,105 @@
+# Extensions
+
+Extension modules are simply additional mixins which dwell outside of dgrid's core
+feature set.  Extensions live in the `extensions` subdirectory; their tests and
+css/image resources also live under respective `test/extensions` and
+`css/extensions` subdirectories.
+
+## ColumnReorder
+
+The ColumnReorder extension adds the ability to reorder the columns of a grid
+via drag'n'drop operations on column headers.  Note that currently this is
+only supported for simple column layouts involving a single sub-row and no
+columnsets.
+
+This extension supports an additional `reorderable` property in column definitions;
+if explicitly set to `false`, that particular column's header node will not be
+treated as a viable DnD item.
+
+## ColumnResizer
+
+The ColumnResizer extension can be used to add column resizing functionality
+(accessible via mouse or touch drag).
+
+## ColumnHider
+
+The ColumnHider extension adds the ability to dynamically hide or show columns
+in a grid without the need to fully reset its layout.  Note, however, that
+this is only fully supported for cases of simple, single-row column layouts.
+
+This extension adds a menu accessible from the top right corner of the grid
+(represented by a "+" mark); it will open on click, presenting checkboxes for
+each column in the grid.  These can be checked or unchecked to show or hide
+individual columns, respectively.
+
+The ColumnHider module adds support for the following column definition properties:
+
+* `hidden`: If `true`, the column in question will be initially hidden, but can
+  be shown by opening the menu and checking its box.
+* `unhidable`: If `true`, the column in question will not be listed in the
+  menu, denying access to toggle its appearance.  This can be particularly
+  useful for a selector column which should always be shown, for example.
+
+## Pagination
+
+In contrast to the OnDemandList and OnDemandGrid modules, the Pagination
+extension implements classic discrete paging controls.  It displays a certain
+number of results at a given time, and provides a footer area with controls
+to switch between pages.
+
+**Note:** the Pagination extension should be mixed into List or Grid, **not**
+one of the OnDemand constructors, since those contain their own virtual scrolling
+logic.  Internally, Pagination inherits from the same \_StoreMixin module
+inherited by the OnDemand prototypes for common integration with `dojo/store`.
+
+### Properties
+
+The Pagination extension exposes the following properties, which can be specified
+in the arguments object passed to the constructor:
+
+* `rowsPerPage`: Number of items to show on a given page. Default: `10`
+* `previousNextArrows`: Whether to show arrows which go to the previous/next
+  pages when clicked. Default: `true`
+* `firstLastArrows`: Whether to show arrows which jump to the first/last pages
+  when clicked. Default: `false`
+* `pagingLinks`: If a positive number is specified, renders a sequence of
+  page numbers around the current page, and for the first and last pages.  The
+  number specified indicates how many "neighbors" of the current page are rendered
+  in *each* direction.  If `0` is specified, no page number sequence is rendered.
+  Default: `2`
+* `pagingTextBox`: Whether to show a textbox in place of the current page
+  indicator, to allow immediately jumping to a specific page. Default: `false`
+* `pageSizeOptions`: An optional array specifying choices to present for the
+  `rowsPerPage` property in a drop-down. If unspecified or empty, no drop-down
+  is displayed.
+
+## DnD
+
+The DnD plugin can be used to add row drag'n'drop functionality.
+
+### Requirements
+
+The DnD extension assumes usage of a store-backed component, most commonly an
+OnDemandGrid instance.
+
+The store should be order-aware, supporting the `options.before` parameter
+on `add()` and `put()` calls to properly respond to DnD operations.
+
+Additionally, if the store supports a `copy` method, it will be called for
+DnD copy operations within the same list/grid (since a `put` would normally
+relocate the item).
+
+### Properties
+
+The DnD extension exposes the following properties, which can be specified in
+the arguments object passed to the constructor:
+
+* `dndSourceType`: String specifying the type of DnD items to host and accept.
+  Defaults to `dgrid-row`.
+* `dndParams`: Object to be passed as the second argument to the DnD Source
+  constructor.  Note that the `accept` DnD parameter is set to match
+  `dndSourceType` by default, but this may be overridden.
+* `dndConstructor`: Constructor from which to instantiate the DnD Source for
+  the grid.  This defaults to the `GridSource` constructor defined and exposed
+  by the DnD module itself.  It is recommended to only override this value with
+  a constructor which extends `GridSource`.
