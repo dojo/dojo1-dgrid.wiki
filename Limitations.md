@@ -34,7 +34,7 @@ the layout, but creates it every time it is called.  For example:
     }
     
     var grid = new Grid({
-        columns: getColumns,
+        columns: getColumns(),
         ...
     }, "grid");
     var secondGrid = new Grid({
