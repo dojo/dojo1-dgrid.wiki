@@ -275,7 +275,7 @@ similarly globally exposed.  Column plugins may be specified in the column
 definitions of declarative grid layouts within the `data-dgrid-column` attribute;
 for example:
 
-    <th data-dgrid-column="dgrid.Editor({ field: 'name', editOn: 'dblclick' })">Name</th>
+    <th data-dgrid-column="dgrid.editor({ field: 'name', editOn: 'dblclick' })">Name</th>
 
 ### Column Layout via HTML with views / columnsets
     

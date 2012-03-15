@@ -27,7 +27,7 @@ the layout, but creates it every time it is called.  For example:
 
     function getColumns(){
         return {
-            col1: Editor({ label: "Column 1" }, "text", "dblclick"),
+            col1: editor({ label: "Column 1" }, "text", "dblclick"),
             col2: { label: "Column 2", sortable: false },
             ...
         };
