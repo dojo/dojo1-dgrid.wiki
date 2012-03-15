@@ -95,34 +95,53 @@ In addition to the List methods outlined above, Grid also exposes the following:
 
 In the simplest cases, the columns of the grid are defined via the `columns` property.
 This property can be a hash (object) or array, containing column definition objects.
-When `columns` is an object, each property's key is used as the id of the column, and
-each value is the column definition object. When `columns` is an array,
-the numeric indices become the column IDs.
+When `columns` is an object, each property's key represents the id and field of the column,
+and each value is the column definition object. When `columns` is an array,
+the numeric indices become the column IDs; fields must be specified within each definition.
 
 For example, we could create a grid like so:
 
     require(["dgrid/Grid"], function(Grid){
-        var grid = new Grid({
-            columns: {
-                first: {
-                    label: "First Name"
-                },
-                last: {
-                    label: "Last Name"
-                },
-                age: {
-                    get: function(object){
-                        return (new Date().getTime() - object.birthDate.getTime()) / 31536000000;
-                    }
+        var columns = {
+            first: {
+                label: "First Name"
+            },
+            last: {
+                label: "Last Name"
+            },
+            age: {
+                label: "Age",
+                get: function(object){
+                    return (new Date() - object.birthDate) / 31536000000;
                 }
             }
-        }, "grid"); // attach to a DOM id 
-        // render some data
-        grid.renderArray(arrayOfData);
+        };
+        var grid = new Grid({ columns: columns }, "grid"); // attach to a DOM id
+        grid.renderArray(arrayOfData); // render some data
         ...
     });
 
-The column definition object may have the following properties (all are optional):
+Alternatively, the same columns as above could be defined in an array, as follows:
+
+        var columns = [
+            {
+                label: "First Name",
+                field: "first"
+            },
+            {
+                label: "Last Name",
+                field: "last"
+            },
+            {
+                label: "Age",
+                field: "age",
+                get: function(object){
+                    return (new Date() - object.birthDate) / 31536000000;
+                }
+            }
+        ];
+
+Each column definition object may have the following properties (all are optional):
 
 * `field`: The property from the object in the list to display in the
   body of the grid (unless otherwise overridden via the `get` function, explained below).
@@ -153,7 +172,7 @@ The column definition object may have the following properties (all are optional
   the column's header cell. Like `renderCell`, this may either operate on the
   node directly, or return a node to be placed within it.
 
-Alternatively, a column definition may simply be a string, in which case
+A column definition may also be specified simply as a string, in which case
 the value of the string is interpreted as the label of the column.
 Thus, the simplest column structures can be more succinctly written:
 
