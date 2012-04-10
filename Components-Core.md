@@ -42,7 +42,7 @@ methods:
   this is called automatically.
 * `renderRow(item, options)`: This method can be overridden to provide
   custom rendering logic for rows.  (The Grid module, introduced next, actually
-  overrides this method.)
+  overrides this method.) `item` refers to the record from the grid’s data store for the row.
 * `removeRow(rowElement, justCleanup)`: This method can be extended/aspected to
   perform cleanup logic when an individual row is removed.
 * `set("sort", property, descending)`: This can be called to sort the List by a given
@@ -165,8 +165,13 @@ Each column definition object may have the following properties (all are optiona
 * `formatter(value)`: An optional function that, given the value to be displayed,
   will return a string of HTML for rendering.
 * `renderCell(object, value, node, options)`: An optional function that will be
-  called to render the value into the target cell.  It may either
-  operate on the passed node directly, or return a node to be placed within it.
+  called to render the value into the target cell.
+  `object` refers to the record from the grid’s store for the row, and `value`
+  refers to the specific value for the current cell (which may have been modified
+  by the column definition’s `get` function). `node` refers to the table cell
+  that will be placed in the grid if nothing is returned by `renderCell`; if
+  `renderCell` returns a node, that returned node will be placed in the grid
+  instead. 
   (Note: if `formatter` is specified, `renderCell` is ignored.)
 * `renderHeaderCell(node)`: An optional function that will be called to render
   the column's header cell. Like `renderCell`, this may either operate on the
