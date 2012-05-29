@@ -10,6 +10,7 @@
 ## Usage
 
 * [[Working with Events|Usage-Events]]
+* [[Working with Widgets]]
 * [[Styling dgrid|Usage-Styling]]
 * [[Limitations]]
 
