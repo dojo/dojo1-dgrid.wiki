@@ -365,7 +365,7 @@ the event object received by the handler callback.  While dgrid does this to a
 certain degree for custom events, the most commonly-sought information is
 retrievable using the `row` and `cell` methods.
 
-See [[Working with Events|Usage-Events]] for more information.
+See [[Working with Events]] for more information.
 
 As a quick side-by-side comparison, here is an example logging the name property
 of an item whose row was clicked, using `dojox/grid`...
