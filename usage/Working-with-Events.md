@@ -13,11 +13,15 @@ Using the event delegation features of `dojo/on`, it is possible to listen for
 all manner of events.  For example, to listen for right-clicks on rows in the
 grid's body:
 
-    grid.on(".dgrid-row:contextmenu", function(evt){ /* ... */ });
+```js
+grid.on(".dgrid-row:contextmenu", function(evt){ /* ... */ });
+```
 
 Or, to listen to clicks on individual header cells:
 
-    grid.on(".dgrid-header .dgrid-cell:click", function(evt){ /* ... */ });
+```js
+grid.on(".dgrid-header .dgrid-cell:click", function(evt){ /* ... */ });
+```
 
 In summary, pretty much any combination desired can be achieved by using
 event delegation with selectors based on the `dgrid-header`, `dgrid-row`, and
@@ -36,16 +40,18 @@ of `cell`, a second argument indicating column ID would also be passed.
 
 Expanding upon the examples above...
 
-    grid.on(".dgrid-row:contextmenu", function(evt){
-        var row = grid.row(evt);
-        // row.element == the element with the dgrid-row class
-        // row.id == the identity of the item represented by the row
-        // row.data == the item represented by the row
-    });
+```js
+grid.on(".dgrid-row:contextmenu", function(evt){
+    var row = grid.row(evt);
+    // row.element == the element with the dgrid-row class
+    // row.id == the identity of the item represented by the row
+    // row.data == the item represented by the row
+});
 
-    grid.on(".dgrid-header .dgrid-cell:click", function(evt){
-        var cell = grid.cell(evt);
-        // cell.element == the element with the dgrid-cell class
-        // cell.column == the column definition object for the column the cell is within
-        // cell.row == the same object obtained from grid.row(evt)
-    });
+grid.on(".dgrid-header .dgrid-cell:click", function(evt){
+    var cell = grid.cell(evt);
+    // cell.element == the element with the dgrid-cell class
+    // cell.column == the column definition object for the column the cell is within
+    // cell.row == the same object obtained from grid.row(evt)
+});
+```

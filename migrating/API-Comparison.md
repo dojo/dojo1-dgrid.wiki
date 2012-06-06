@@ -274,6 +274,8 @@ via the UI.  dgrid does not have such a method; instead, it relies on the
 dgrid has no direct analog to this method, but the same effect can be achieved
 on a store-backed, Selection-enabled list or grid instance as follows:
 
-    for(var id in grid.selection){
-        grid.store.remove(id);
-    }
+```js
+for(var id in grid.selection){
+    grid.store.remove(id);
+}
+```

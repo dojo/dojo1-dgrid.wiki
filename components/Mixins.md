@@ -5,24 +5,28 @@ To use these, simply add the module as a mixin in a `dojo.declare` inheritance c
 For example, to create a grid based on OnDemandGrid with the
 Selection and Keyboard handling mixins, we could do the following:
 
-    define(["dojo/_base/declare", "dgrid/OnDemandGrid", "dgrid/Selection", "dgrid/Keyboard"],
-    function(declare, OnDemandGrid, Selection, Keyboard){
-        // create a new Grid constructor including some mixins
-        var MyGrid = declare([OnDemandGrid, Selection, Keyboard]);
-        // instantiate it
-        var grid = new MyGrid({
-            store: myStore,
-            ...
-        }, "grid");
-        ...
-    });
-
-You can also perform inline mixin and instantiation:
-
-    var grid = new (declare([OnDemandGrid, Selection, Keyboard]))({
+```js
+define(["dojo/_base/declare", "dgrid/OnDemandGrid", "dgrid/Selection", "dgrid/Keyboard"],
+function(declare, OnDemandGrid, Selection, Keyboard){
+    // create a new Grid constructor including some mixins
+    var MyGrid = declare([OnDemandGrid, Selection, Keyboard]);
+    // instantiate it
+    var grid = new MyGrid({
         store: myStore,
         ...
     }, "grid");
+    ...
+});
+```
+
+You can also perform inline mixin and instantiation:
+
+```js
+var grid = new (declare([OnDemandGrid, Selection, Keyboard]))({
+    store: myStore,
+    ...
+}, "grid");
+```
 
 A synopsis of currently available mixins follows.
 
@@ -37,33 +41,35 @@ When mixing in ColumnSet, instead of specifying `columns` or `subRows`, one
 specifies `columnSets`, which is essentially an array of `subRows`.  For example,
 in pseudocode:
 
-    var grid = new (declare([Grid, ColumnSet]))({
-        columnSets: [
-            // left columnset
+```js
+var grid = new (declare([Grid, ColumnSet]))({
+    columnSets: [
+        // left columnset
+        [
             [
-                [
-                    { /* columnset 1, subrow 1, column 1 */ },
-                    { /* columnset 1, subrow 1, column 2 */ }
-                ],
-                [
-                    { /* columnset 1, subrow 2, column 1 */ },
-                    { /* columnset 1, subrow 2, column 2 */ }
-                ]
+                { /* columnset 1, subrow 1, column 1 */ },
+                { /* columnset 1, subrow 1, column 2 */ }
             ],
-            // right columnset
             [
-                [
-                    { /* columnset 2, subrow 1, column 1 */ },
-                    { /* columnset 2, subrow 1, column 2 */ }
-                ],
-                [
-                    { /* columnset 2, subrow 2, column 1 */ },
-                    { /* columnset 2, subrow 2, column 2 */ }
-                ]
+                { /* columnset 1, subrow 2, column 1 */ },
+                { /* columnset 1, subrow 2, column 2 */ }
             ]
         ],
-        ...
-    }, "grid");
+        // right columnset
+        [
+            [
+                { /* columnset 2, subrow 1, column 1 */ },
+                { /* columnset 2, subrow 1, column 2 */ }
+            ],
+            [
+                { /* columnset 2, subrow 2, column 1 */ },
+                { /* columnset 2, subrow 2, column 2 */ }
+            ]
+        ]
+    ],
+    ...
+}, "grid");
+```
 
 More concrete examples can be found in the `complex_column.html` test page.
 
@@ -75,24 +81,26 @@ fire batched `dgrid-select` and `dgrid-deselect` events, which will possess a
 `rows` property containing an array of Row objects (with `id`, `data`, and
 `element`). For example:
 
-    grid = declare([Grid, Selection])({
-        selectionMode: "single",
-    ...});
-    grid.on("dgrid-select", function(event){
-        // get the rows that were just selected
-        var rows = event.rows;
+```js
+grid = declare([Grid, Selection])({
+    selectionMode: "single",
+...});
+grid.on("dgrid-select", function(event){
+    // get the rows that were just selected
+    var rows = event.rows;
+    // ...
+    
+    // iterate through all currently-selected items
+    for(var id in grid.selection){
         // ...
-        
-        // iterate through all currently-selected items
-        for(var id in grid.selection){
-            // ...
-        }
-    });
-    grid.on("dgrid-deselect", function(event){
-        // get the rows that were just deselected
-        var rows = event.rows;
-        // ...
-    });
+    }
+});
+grid.on("dgrid-deselect", function(event){
+    // get the rows that were just deselected
+    var rows = event.rows;
+    // ...
+});
+```
 
 The following properties and methods are added by the Selection plugin:
 

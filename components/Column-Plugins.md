@@ -8,21 +8,23 @@ yielding a (modified) column definition object.
 For example, to create a column structure where the first column has a
 tree expander and the second column has a checkbox editor, we could do this:
 
-    require(["dgrid/OnDemandGrid", "dgrid/tree", "dgrid/editor"],
-    function(Grid, tree, editor){
-        var grid = new Grid({
-            store: myHierarchicalStore, // a Dojo object store
-            columns: [
-                // first column will have a tree expander:
-                tree({label: "Name", field: "name"}),
-                // second column will render with a checkbox: 
-                editor({label: "A CheckBox", field: "bool"}, "checkbox"),
-                // just a normal column:
-                {label: "Type", field: "type"},
-                ...
-            ]
-        }, "grid");
-    });
+```js
+require(["dgrid/OnDemandGrid", "dgrid/tree", "dgrid/editor"],
+function(Grid, tree, editor){
+    var grid = new Grid({
+        store: myHierarchicalStore, // a Dojo object store
+        columns: [
+            // first column will have a tree expander:
+            tree({label: "Name", field: "name"}),
+            // second column will render with a checkbox: 
+            editor({label: "A CheckBox", field: "bool"}, "checkbox"),
+            // just a normal column:
+            {label: "Type", field: "type"},
+            ...
+        ]
+    }, "grid");
+});
+```
 
 A synopsis of currently available column plugins follows.
 
@@ -55,15 +57,22 @@ the second and third arguments to the `editor` function.
 For example, both of the following would result in an editor which presents a
 text field when a cell in the column is double-clicked:
 
-    // long version, everything in column def object
-    editor({
-        editor: "text",
-        editOn: "dblclick",
-        /* rest of column definition here... */
-    })
-    
-    // shorthand version, editor and editOn as arguments
-    editor({ /* rest of column definition here... */ }, "text", "dblclick")
+```js
+// long version, everything in column def object
+editor({
+    editor: "text",
+    editOn: "dblclick",
+    /* rest of column definition here... */
+})
+
+// shorthand version, editor and editOn as arguments
+editor({ /* rest of column definition here... */ }, "text", "dblclick")
+```
+
+When the editor plugin is applied to one or more columns, the parent grid is
+augmented with an `edit(cell)` method, which will activate/focus the specified
+cell (which can be a cell object from `grid.cell()`, or a DOM node resolvable to
+one).
 
 For examples of editor in use, see the various `editor` test pages,
 as well as the `GridFromHtml_editors` test page for declarative examples.
@@ -80,17 +89,19 @@ use the `click` event, which browsers on touch devices tend to normalize to
 fire on taps as well.  If a different event is desired for desktop browsers,
 it is possible to do something like the following:
 
-    require(
-        ["dgrid/OnDemandGrid", "dgrid/editor", "dojo/has" /*, ... */],
-        function(Grid, editor, has /*, ... */){
-            var columns = [
-                /* ... more columns here ... */
-                editor({ name: "name", label: "Editable Name" }, "text",
-                    has("touch") ? "click" : "dblclick")
-            ];
-            /* ... create grid here ... */
-        }
-    );
+```js
+require(
+    ["dgrid/OnDemandGrid", "dgrid/editor", "dojo/has" /*, ... */],
+    function(Grid, editor, has /*, ... */){
+        var columns = [
+            /* ... more columns here ... */
+            editor({ name: "name", label: "Editable Name" }, "text",
+                has("touch") ? "click" : "dblclick")
+        ];
+        /* ... create grid here ... */
+    }
+);
+```
 
 There are also a couple of useful simple gesture implementations available in the
 `util/touch` module, namely `tap` and `dbltap`.
@@ -101,11 +112,24 @@ The tree plugin enables expansion of rows to display children.
 It expects to operate on a store-backed grid such as an OnDemandGrid, whose
 store is expected to provide a `getChildren(object, options)` method to return
 the children for each object.  Note that for best results, `getChildren` should
-return results with an `observe` function as well, so that changes to children
-can also be reflected as they occur.
+return results with an `observe` function as well (like `query`), so that
+changes to children can also be reflected as they occur.
 
 The store may also (optionally) provide a `mayHaveChildren(object)` method
 which returns a boolean indicating whether or not the row can be expanded.
+
+The tree plugin recognizes the following additional properties on the column
+definition object:
+
+* `shouldExpand(row, level, previouslyExpanded)`: an optional function which
+  returns a boolean indicating whether the given row should be expanded when
+  rendered.  The default implementation simply returns the value of
+  `previouslyExpanded`, which denotes whether the row in question was previously
+  expanded before being re-rendered.
+* `renderExpando()`: an optional function which can be overridden to customize
+  the logic for rendering the expando icon beside each tree cell's content.
+* `indentWidth`: the number of pixels to indent each nested level of children;
+  the default is `9`.
 
 When the tree plugin is applied to a column, the parent grid is augmented with
 an `expand(row, expand)` method, which can be used to programmatically expand or

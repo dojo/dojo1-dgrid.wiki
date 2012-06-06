@@ -1,10 +1,16 @@
 # Working with Widgets
 
-## The DijitRegistry extension
+## Layout widgets and the DijitRegistry extension
 
-The `extensions/DijitRegistry` module within the dgrid package enables dgrid component instances to register themselves with the Dijit registry.  This enables functions like `registry.findWidgets` (also used by `_WidgetBase.getChildren`) to report dgrid instances as well, which can help particularly when dealing with dgrid instances within Dijit layout widgets.
+When creating dgrid instances within Dijit layout widgets, it is recommended to
+construct these instances with the DijitRegistry extension mixed in.
+This enables functions like `registry.findWidgets` (also used by
+`_WidgetBase.getChildren`) to report dgrid instances as well.
 
-Note that dgrid components are unable to exist as direct children of Dijit layout widgets, since they do not possess all of the features that Dijit layout widgets generally expect of their children.  They can, however, exist as children of ContentPanes.
+Note that dgrid components are unable to exist as direct children of Dijit
+layout widgets, since they do not possess all of the features that Dijit layout
+widgets generally expect of their children.  They can, however, exist as
+children of ContentPanes.
 
 ## Destroying rendered widgets
 
@@ -14,10 +20,12 @@ While the first inclination might be to simply handle this in the list or grid c
 
 For example, the `dgrid/editor` column plugin performs cleanup in this fashion.  During initial rendering of an editor widget, a reference to the created widget is stored, which is then accessed and destroyed when `removeRow` is called:
 
-        // add advice for cleaning up widgets in this column
-        aspect.before(grid, "removeRow", function(rowElement){
-                // destroy our widget during the row removal operation
-                var cellElement = grid.cell(rowElement, column.id).element,
-                        widget = (cellElement.contents || cellElement).widget;
-                if(widget){ widget.destroyRecursive(); }
-        });
+```js
+// add advice for cleaning up widgets in this column
+aspect.before(grid, "removeRow", function(rowElement){
+    // destroy our widget during the row removal operation
+    var cellElement = grid.cell(rowElement, column.id).element,
+        widget = (cellElement.contents || cellElement).widget;
+    if(widget){ widget.destroyRecursive(); }
+});
+```

@@ -4,57 +4,63 @@
 
 Given the following programmatic example using `dojox/grid`...
 
-    require(["dojox/grid/DataGrid", "dojo/store/Memory", "dojo/data/ObjectStore",
-        "dojo/domReady!"],
-    function(DataGrid, Memory, ObjectStore){
-        var memoryStore = new Memory({data: [
-            // data here...
-        ]});
-        var objectStore = new ObjectStore({ objectStore: memoryStore });
-        
-        var grid = new DataGrid({
-            structure: [
-                { field: "id", name: "ID", width: "10%" },
-                { field: "name", name: "Name", width: "20%" },
-                { field: "description", name: "Description", width: "70%" }
-            ],
-            store: objectStore
-        }, "grid");
-        grid.startup();
-    });
+```js
+require(["dojox/grid/DataGrid", "dojo/store/Memory", "dojo/data/ObjectStore",
+    "dojo/domReady!"],
+function(DataGrid, Memory, ObjectStore){
+    var memoryStore = new Memory({data: [
+        // data here...
+    ]});
+    var objectStore = new ObjectStore({ objectStore: memoryStore });
+    
+    var grid = new DataGrid({
+        structure: [
+            { field: "id", name: "ID", width: "10%" },
+            { field: "name", name: "Name", width: "20%" },
+            { field: "description", name: "Description", width: "70%" }
+        ],
+        store: objectStore
+    }, "grid");
+    grid.startup();
+});
+```
 
 A result similar to the above example could be achieved using dgrid with the
 following styles...
 
-    #dgrid .field-id {
-        width: 10%;
-    }
-    #dgrid .field-name {
-        width: 20%;
-    }
-    #dgrid .field-description {
-        width: 70%;
-    }
+```css
+#dgrid .field-id {
+    width: 10%;
+}
+#dgrid .field-name {
+    width: 20%;
+}
+#dgrid .field-description {
+    width: 70%;
+}
+```
 
 ...and the following JavaScript...
 
-    require(["dgrid/OnDemandGrid", "dgrid/Keyboard", "dgrid/Selection",
-        "dojo/_base/declare", "dojo/store/Memory", "dojo/domReady!"],
-    function(OnDemandGrid, Keyboard, Selection, declare, Memory){
-        var memoryStore = new Memory({data: [
-            // data here...
-        ]});
-        
-        var grid = new declare([OnDemandGrid, Keyboard, Selection])({
-            columns: {
-                id: { label: "ID" },
-                name: { label: "Name" },
-                description: { label: "Description" }
-            },
-            store: memoryStore
-        }, "grid");
-        // dgrid will call startup for you if the node appears to be in flow
-    });
+```js
+require(["dgrid/OnDemandGrid", "dgrid/Keyboard", "dgrid/Selection",
+    "dojo/_base/declare", "dojo/store/Memory", "dojo/domReady!"],
+function(OnDemandGrid, Keyboard, Selection, declare, Memory){
+    var memoryStore = new Memory({data: [
+        // data here...
+    ]});
+    
+    var grid = new declare([OnDemandGrid, Keyboard, Selection])({
+        columns: {
+            id: { label: "ID" },
+            name: { label: "Name" },
+            description: { label: "Description" }
+        },
+        store: memoryStore
+    }, "grid");
+    // dgrid will call startup for you if the node appears to be in flow
+});
+```
 
 There are a few key differences worth pointing out:
 
@@ -83,35 +89,39 @@ There are a few key differences worth pointing out:
 Assuming the same context as the examples in the previous section, here is a
 contrived example demonstrating use of sub-rows in `dojox/grid`...
 
-    var grid = new DataGrid({
-        structure: [
-            [
-                { field: "id", name: "ID", width: "10%" },
-                { field: "name", name: "Name", width: "20%" }
-            ],
-            [
-                { field: "description", name: "Description", width: "70%", colSpan: 2 }
-            ]
+```js
+var grid = new DataGrid({
+    structure: [
+        [
+            { field: "id", name: "ID", width: "10%" },
+            { field: "name", name: "Name", width: "20%" }
         ],
-        store: objectStore
-    }, "grid");
-    grid.startup();
+        [
+            { field: "description", name: "Description", width: "70%", colSpan: 2 }
+        ]
+    ],
+    store: objectStore
+}, "grid");
+grid.startup();
+```
 
 ...and the equivalent, using dgrid...
 (again assuming the same context as the previous example)
 
-    var grid = new declare([OnDemandGrid, Keyboard, Selection])({
-        subRows: [
-            [
-                { field: "id", label: "ID" },
-                { field: "name", label: "Name" }
-            ],
-            [
-                { field: "description", label: "Description", colSpan: 2 }
-            ]
+```js
+var grid = new declare([OnDemandGrid, Keyboard, Selection])({
+    subRows: [
+        [
+            { field: "id", label: "ID" },
+            { field: "name", label: "Name" }
         ],
-        store: memoryStore
-    }, "grid");
+        [
+            { field: "description", label: "Description", colSpan: 2 }
+        ]
+    ],
+    store: memoryStore
+}, "grid");
+```
 
 Notice that `subRows` is now defined instead of `columns`.  The `columns`
 property of dgrid components is usable *only* for simple cases involving a
@@ -134,62 +144,68 @@ This capability is also available in dgrid, via the ColumnSet mixin.
 For instance, continuing in the vein of the examples in the previous two
 sections, the following `dojox/grid` structure with multiple views...
 
-    var grid = new DataGrid({
-        structure: [
-            { // first view
-                width: "10%",
-                cells: [
-                    { field: "id", name: "ID", width: "auto" }
-                ]
-            },
-            [ // second view
-                [
-                    { field: "name", name: "Name", width: "20%" },
-                    { field: "description", name: "Description", width: "80%" }
-                ]
+```js
+var grid = new DataGrid({
+    structure: [
+        { // first view
+            width: "10%",
+            cells: [
+                { field: "id", name: "ID", width: "auto" }
             ]
-        ],
-        store: objectStore
-    }, "grid");
-    grid.startup();
+        },
+        [ // second view
+            [
+                { field: "name", name: "Name", width: "20%" },
+                { field: "description", name: "Description", width: "80%" }
+            ]
+        ]
+    ],
+    store: objectStore
+}, "grid");
+grid.startup();
+```
 
 ...could be represented in dgrid, using the following CSS...
 
-    #dgrid .dgrid-column-set-0 {
-        width: 10%;
-    }
-    #dgrid .field-name {
-        width: 20%;
-    }
-    #dgrid .field-description {
-        width: 80%;
-    }
+```css
+#dgrid .dgrid-column-set-0 {
+    width: 10%;
+}
+#dgrid .field-name {
+    width: 20%;
+}
+#dgrid .field-description {
+    width: 80%;
+}
+```
 
 ...and the following JavaScript...
 (require call included, to demonstrate additional dependency)
 
-    require(["dgrid/OnDemandGrid", "dgrid/ColumnSet", "dgrid/Keyboard", "dgrid/Selection",
-        "dojo/_base/declare", "dojo/store/Memory", "dojo/domReady!"],
-    function(OnDemandGrid, ColumnSet, Keyboard, Selection, declare, Memory){
-        // ... create memoryStore here ...
-        
-        var grid = new declare([OnDemandGrid, ColumnSet, Keyboard, Selection])({
-            columnSets: [
-                [ // first columnSet
-                    [
-                        { field: "id", label: "ID" }
-                    ]
-                ],
-                [ // second columnSet
-                    [
-                        { field: "name", label: "Name" },
-                        { field: "description", label: "Description" }
-                    ]
+```js
+require(["dgrid/OnDemandGrid", "dgrid/ColumnSet", "dgrid/Keyboard", "dgrid/Selection",
+    "dojo/_base/declare", "dojo/store/Memory", "dojo/domReady!"],
+function(OnDemandGrid, ColumnSet, Keyboard, Selection, declare, Memory){
+    // ... create memoryStore here ...
+    
+    var grid = new declare([OnDemandGrid, ColumnSet, Keyboard, Selection])({
+        columnSets: [
+            [ // first columnSet
+                [
+                    { field: "id", label: "ID" }
                 ]
             ],
-            store: memoryStore
-        }, "grid");
-    });
+            [ // second columnSet
+                [
+                    { field: "name", label: "Name" },
+                    { field: "description", label: "Description" }
+                ]
+            ]
+        ],
+        store: memoryStore
+    }, "grid");
+});
+```
 
 ## Specifying column layout via HTML
 
@@ -210,47 +226,53 @@ usage.
 
 For instance, the following declarative `dojox/grid` layout...
 
-    <table id="grid" data-dojo-type="dojox.grid.DataGrid"
-        data-dojo-props="store: objectStore">
-        <thead>
-            <tr>
-                <th field="id" width="10%">ID</th>
-                <th field="name" width="20%">Name</th>
-                <th field="description" width="70%">Description</th>
-            </tr>
-        </thead>
-    </table>
+```html
+<table id="grid" data-dojo-type="dojox.grid.DataGrid"
+    data-dojo-props="store: objectStore">
+    <thead>
+        <tr>
+            <th field="id" width="10%">ID</th>
+            <th field="name" width="20%">Name</th>
+            <th field="description" width="70%">Description</th>
+        </tr>
+    </thead>
+</table>
+```
 
 ...could be achieved declaratively using dgrid as follows...
 
-    <table id="grid" data-dojo-type="dgrid.CustomGrid"
-        data-dojo-props="store: memoryStore">
-        <thead>
-            <tr>
-                <th data-dgrid-column="{ field: 'id' }">ID</th>
-                <th data-dgrid-column="{ field: 'name' }">Name</th>
-                <th data-dgrid-column="{ field: 'description' }">Description</th>
-            </tr>
-        </thead>
-    </table>
+```html
+<table id="grid" data-dojo-type="dgrid.CustomGrid"
+    data-dojo-props="store: memoryStore">
+    <thead>
+        <tr>
+            <th data-dgrid-column="{ field: 'id' }">ID</th>
+            <th data-dgrid-column="{ field: 'name' }">Name</th>
+            <th data-dgrid-column="{ field: 'description' }">Description</th>
+        </tr>
+    </thead>
+</table>
+```
 
 ...provided the following script is used...
 
-    require(["dgrid/GridFromHtml", "dgrid/Keyboard", "dgrid/Selection",
-        "dojo/store/Memory", "dojo/_base/declare", "dojo/parser", "dojo/domReady!"],
-    function(GridFromHtml, Keyboard, Selection, Memory, declare, parser){
-        var memoryStore = window.memoryStore = new Memory({data: [
-            // ... data here ...
-        ]});
-        
-        // Globally expose a Grid constructor including the mixins we want.
-        window.dgrid = {
-            CustomGrid: declare([GridFromHtml, Keyboard, Selection])
-        };
-        
-        // Parse the markup after exposing the global.
-        parser.parse();
-    });
+```js
+require(["dgrid/GridFromHtml", "dgrid/Keyboard", "dgrid/Selection",
+    "dojo/store/Memory", "dojo/_base/declare", "dojo/parser", "dojo/domReady!"],
+function(GridFromHtml, Keyboard, Selection, Memory, declare, parser){
+    var memoryStore = window.memoryStore = new Memory({data: [
+        // ... data here ...
+    ]});
+    
+    // Globally expose a Grid constructor including the mixins we want.
+    window.dgrid = {
+        CustomGrid: declare([GridFromHtml, Keyboard, Selection])
+    };
+    
+    // Parse the markup after exposing the global.
+    parser.parse();
+});
+```
 
 Notice that rather than specifying individual non-standard attributes inside the
 `th` elements, declarative layout specification with dgrid centers primarily
@@ -275,7 +297,9 @@ similarly globally exposed.  Column plugins may be specified in the column
 definitions of declarative grid layouts within the `data-dgrid-column` attribute;
 for example:
 
-    <th data-dgrid-column="dgrid.editor({ field: 'name', editOn: 'dblclick' })">Name</th>
+```html
+<th data-dgrid-column="dgrid.editor({ field: 'name', editOn: 'dblclick' })">Name</th>
+```
 
 ### Column Layout via HTML with views / columnsets
     
@@ -289,35 +313,39 @@ for the additional functionality.
 As a quick example, here is what a simple declarative grid with two views could
 look like with `dojox/grid`...
 
-    <table id="grid" data-dojo-type="dojox.grid.DataGrid"
-        data-dojo-props="store: objectStore">
-        <colgroup span="1" width="10%"></colgroup>
-        <colgroup span="2"></colgroup>
-        <thead>
-            <tr>
-                <th field="id" width="auto">ID</th>
-                <th field="name" width="20%">Name</th>
-                <th field="description" width="80%">Description</th>
-            </tr>
-        </thead>
-    </table>
+```html
+<table id="grid" data-dojo-type="dojox.grid.DataGrid"
+    data-dojo-props="store: objectStore">
+    <colgroup span="1" width="10%"></colgroup>
+    <colgroup span="2"></colgroup>
+    <thead>
+        <tr>
+            <th field="id" width="auto">ID</th>
+            <th field="name" width="20%">Name</th>
+            <th field="description" width="80%">Description</th>
+        </tr>
+    </thead>
+</table>
+```
 
 ...and here is the equivalent, using dgrid...
 (this assumes the same styles are in play as the earlier programmatic ColumnSet
 example)
 
-    <table id="grid" data-dojo-type="dgrid.CustomGrid"
-        data-dojo-props="store: memoryStore">
-        <colgroup span="1"></colgroup>
-        <colgroup span="2"></colgroup>
-        <thead>
-            <tr>
-                <th data-dgrid-column="{ field: 'id' }">ID</th>
-                <th data-dgrid-column="{ field: 'name' }">Name</th>
-                <th data-dgrid-column="{ field: 'description' }">Description</th>
-            </tr>
-        </thead>
-    </table>
+```html
+<table id="grid" data-dojo-type="dgrid.CustomGrid"
+    data-dojo-props="store: memoryStore">
+    <colgroup span="1"></colgroup>
+    <colgroup span="2"></colgroup>
+    <thead>
+        <tr>
+            <th data-dgrid-column="{ field: 'id' }">ID</th>
+            <th data-dgrid-column="{ field: 'name' }">Name</th>
+            <th data-dgrid-column="{ field: 'description' }">Description</th>
+        </tr>
+    </thead>
+</table>
+```
 
 ## Events
 
@@ -342,16 +370,20 @@ See [[Working with Events|Usage-Events]] for more information.
 As a quick side-by-side comparison, here is an example logging the name property
 of an item whose row was clicked, using `dojox/grid`...
 
-    grid.connect(grid, "onRowClick", function(evt){
-        var item = grid.getItem(evt.rowIndex);
-        // don't forget to use store.getValue, since dojox/grid uses a dojo/data store
-        console.log("Clicked item with name: " +
-            grid.store.getValue(item, "name"));
-    });
+```js
+grid.connect(grid, "onRowClick", function(evt){
+    var item = grid.getItem(evt.rowIndex);
+    // don't forget to use store.getValue, since dojox/grid uses a dojo/data store
+    console.log("Clicked item with name: " +
+        grid.store.getValue(item, "name"));
+});
+```
 
 ...and using dgrid...
 
-    grid.on(".dgrid-row:click", function(evt){
-        var item = grid.row(evt).data;
-        console.log("Clicked item with name: " + item.name);
-    });
+```js
+grid.on(".dgrid-row:click", function(evt){
+    var item = grid.row(evt).data;
+    console.log("Clicked item with name: " + item.name);
+});
+```

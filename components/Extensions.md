@@ -73,9 +73,19 @@ in the arguments object passed to the constructor:
   `rowsPerPage` property in a drop-down. If unspecified or empty, no drop-down
   is displayed.
 
+## DijitRegistry
+
+The DijitRegistry extension adds a couple of considerations for working with
+Dijit, particularly useful when a dgrid instance is to live inside of a Dijit
+layout widget.  Its primary purpose is to add dgrid instances to the Dijit
+registry, as well as provide a couple of methods which Dijit will generally
+expect to exist.
+
+See [[Working with Widgets]] for more information.
+
 ## DnD
 
-The DnD plugin can be used to add row drag'n'drop functionality.
+The DnD extension can be used to add row drag'n'drop functionality.
 
 ### Requirements
 

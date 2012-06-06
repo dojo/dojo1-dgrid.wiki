@@ -25,22 +25,24 @@ If multiple grids in a single page are likely to use the same column layout,
 in order to avoid code repetition, you can create a function which returns
 the layout, but creates it every time it is called.  For example:
 
-    function getColumns(){
-        return {
-            col1: editor({ label: "Column 1" }, "text", "dblclick"),
-            col2: { label: "Column 2", sortable: false },
-            ...
-        };
-    }
-    
-    var grid = new Grid({
-        columns: getColumns(),
+```js
+function getColumns(){
+    return {
+        col1: editor({ label: "Column 1" }, "text", "dblclick"),
+        col2: { label: "Column 2", sortable: false },
         ...
-    }, "grid");
-    var secondGrid = new Grid({
-        columns: getColumns(),
-        ...
-    }, "secondGrid")
+    };
+}
+
+var grid = new Grid({
+    columns: getColumns(),
+    ...
+}, "grid");
+var secondGrid = new Grid({
+    columns: getColumns(),
+    ...
+}, "secondGrid");
+```
 
 ## Column Definitions: formatter and renderCell
 

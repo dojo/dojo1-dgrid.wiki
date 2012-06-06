@@ -12,25 +12,27 @@ defined, following the conventions `field-<field-name>` and `dgrid-column-<colum
 
 For example, you could define a grid and CSS for it like so:
 
-    <style>
-        .field-age {
-            width: 80px;
-        }
-        .field-first {
-            font-weight: bold;
-        }
-    </style>
-    <script>
-        require(["dgrid/Grid"], function(Grid){
-            var grid = new Grid({
-                columns: {
-                    age: "Age",
-                    first: "First Name",
-                    ...
-                }}, ...);
-            grid.renderArray(someData);
-        });
-    </script>
+```html
+<style>
+    .field-age {
+        width: 80px;
+    }
+    .field-first {
+        font-weight: bold;
+    }
+</style>
+<script>
+    require(["dgrid/Grid"], function(Grid){
+        var grid = new Grid({
+            columns: {
+                age: "Age",
+                first: "First Name",
+                ...
+            }}, ...);
+        grid.renderArray(someData);
+    });
+</script>
+```
 
 ## Skinning dgrid Components
 

@@ -10,12 +10,14 @@ of HTML in a scrollable area. This will automatically include touch scrolling ca
 
 The List can be used to render an array of data. For example:
 
-    require(["dgrid/List"], function(List){
-        // attach to a DOM element indicated by its ID
-        var list = new List({}, "list");
-        // render some data
-        list.renderArray(arrayOfData);
-    });
+```js
+require(["dgrid/List"], function(List){
+    // attach to a DOM element indicated by its ID
+    var list = new List({}, "list");
+    // render some data
+    list.renderArray(arrayOfData);
+});
+```
 
 ### List APIs
 
@@ -101,45 +103,49 @@ the numeric indices become the column IDs; fields must be specified within each 
 
 For example, we could create a grid like so:
 
-    require(["dgrid/Grid"], function(Grid){
-        var columns = {
-            first: {
-                label: "First Name"
-            },
-            last: {
-                label: "Last Name"
-            },
-            age: {
-                label: "Age",
-                get: function(object){
-                    return (new Date() - object.birthDate) / 31536000000;
-                }
+```js
+require(["dgrid/Grid"], function(Grid){
+    var columns = {
+        first: {
+            label: "First Name"
+        },
+        last: {
+            label: "Last Name"
+        },
+        age: {
+            label: "Age",
+            get: function(object){
+                return (new Date() - object.birthDate) / 31536000000;
             }
-        };
-        var grid = new Grid({ columns: columns }, "grid"); // attach to a DOM id
-        grid.renderArray(arrayOfData); // render some data
-        ...
-    });
+        }
+    };
+    var grid = new Grid({ columns: columns }, "grid"); // attach to a DOM id
+    grid.renderArray(arrayOfData); // render some data
+    ...
+});
+```
 
 Alternatively, the same columns as above could be defined in an array, as follows:
 
-        var columns = [
-            {
-                label: "First Name",
-                field: "first"
-            },
-            {
-                label: "Last Name",
-                field: "last"
-            },
-            {
-                label: "Age",
-                field: "age",
-                get: function(object){
-                    return (new Date() - object.birthDate) / 31536000000;
-                }
+```js
+    var columns = [
+        {
+            label: "First Name",
+            field: "first"
+        },
+        {
+            label: "Last Name",
+            field: "last"
+        },
+        {
+            label: "Age",
+            field: "age",
+            get: function(object){
+                return (new Date() - object.birthDate) / 31536000000;
             }
-        ];
+        }
+    ];
+```
 
 Each column definition object may have the following properties (all are optional):
 
@@ -181,14 +187,16 @@ A column definition may also be specified simply as a string, in which case
 the value of the string is interpreted as the label of the column.
 Thus, the simplest column structures can be more succinctly written:
 
-    var grid = new Grid({
-        columns: {
-            first: "First Name",
-            last: "Last Name",
-            ...
-        },
+```js
+var grid = new Grid({
+    columns: {
+        first: "First Name",
+        last: "Last Name",
         ...
-    }, ...);
+    },
+    ...
+}, ...);
+```
 
 The Grid component also supports structures with multiple "sub-rows";
 that is, it supports the idea of rendering multiple rows for each data item.
@@ -242,11 +250,13 @@ by default, since it is written purely in AMD format.  Thus, when intending to
 parse over dgrid components, it is necessary to expose the components via a
 global namespace first.  For example:
 
-    require(["dgrid/GridFromHtml", "dojo/parser", ..., "dojo/domReady!"],
-    function(GridFromHtml, parser, ...) {
-        window.dgrid = { GridFromHtml: GridFromHtml };
-        parser.parse();
-    });
+```js
+require(["dgrid/GridFromHtml", "dojo/parser", ..., "dojo/domReady!"],
+function(GridFromHtml, parser, ...) {
+    window.dgrid = { GridFromHtml: GridFromHtml };
+    parser.parse();
+});
+```
 
 This can be seen in practice in some of the test pages, such as
 `GridFromHtml.html` and `dijit_layout.html`.
@@ -318,14 +328,16 @@ OnDemandList inherits the following properties and methods from \_StoreMixin:
 This module is simply the composition of Grid and OnDemandList.
 For example:
 
-    define(["dgrid/OnDemandGrid"], function(Grid){
-        grid = new Grid({
-                store: myStore, // a Dojo object store
-                columns: [
-                    {label: "Column 1", field: "col1", sortable: false},
-                    {label: "Column 2", field: "col2"},
-                    ...
-                ]
-            }, "grid");
-        ...
-    });
+```js
+define(["dgrid/OnDemandGrid"], function(Grid){
+    grid = new Grid({
+            store: myStore, // a Dojo object store
+            columns: [
+                {label: "Column 1", field: "col1", sortable: false},
+                {label: "Column 2", field: "col2"},
+                ...
+            ]
+        }, "grid");
+    ...
+});
+```
