@@ -2,16 +2,16 @@
 
 ## Components
 
-* [[Core Components|Components-Core]]
-* [[Mixins|Components-Mixins]]
-* [[Column Plugins|Components-Plugins]]
-* [[Extensions|Components-Extensions]]
+* [[Core Components]]
+* [[Mixins]]
+* [[Column Plugins]]
+* [[Extensions]]
 
 ## Usage
 
-* [[Working with Events|Usage-Events]]
+* [[Working with Events]]
 * [[Working with Widgets]]
-* [[Styling dgrid|Usage-Styling]]
+* [[Styling dgrid]]
 * [[Limitations]]
 
 ## Migrating from dojox/grid
@@ -21,5 +21,9 @@ the perspective of `dojox/grid` features.  While this section will thus be of
 greatest interest to existing users of `dojox/grid`, the information presented
 may be generally helpful to all dgrid users.
 
-* [[Usage Comparison|Migration-Examples]]
-* [[API Comparison|Migration-API]]
+* [[Usage Comparison]]
+* [[API Comparison]]
+
+## Old changelogs
+
+* [[Beta Changelog]]
