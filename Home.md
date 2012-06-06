@@ -6,6 +6,7 @@
 * [[Mixins]]
 * [[Column Plugins]]
 * [[Extensions]]
+* [[Utilities]]
 
 ## Usage
 
