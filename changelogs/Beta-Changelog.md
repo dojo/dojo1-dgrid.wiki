@@ -38,7 +38,7 @@ The following extensions have been added since v0.2:
 * Pagination: adds controls for discrete pagination
 
 More information on these extensions can be found on the
-[Extensions](https://github.com/SitePen/dgrid/wiki/Components-Extensions) page of the wiki.
+[[Extensions]] page of the wiki.
 
 ## CSS
 
