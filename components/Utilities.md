@@ -17,7 +17,7 @@ The following simulated events are provided:
 * `leaveRow`: fires when the mouse moves out of a row within the body of a list
   or grid.
 * `enterCell`: fires when the mouse moves into a cell within the body of a grid.
-* `enterCell`: fires when the mouse moves out of a cell within the body of a
+* `leaveCell`: fires when the mouse moves out of a cell within the body of a
   grid.
 * `enterHeaderCell`: fires when the mouse moves into a cell within the header of
   a grid.

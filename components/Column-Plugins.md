@@ -71,8 +71,8 @@ editor({ /* rest of column definition here... */ }, "text", "dblclick")
 
 When the editor plugin is applied to one or more columns, the parent grid is
 augmented with an `edit(cell)` method, which will activate/focus the specified
-cell (which can be a cell object from `grid.cell()`, or a DOM node resolvable to
-one).
+cell (which can be a cell object from `grid.cell()`, or a DOM node or event
+resolvable to one).
 
 For examples of editor in use, see the various `editor` test pages,
 as well as the `GridFromHtml_editors` test page for declarative examples.
