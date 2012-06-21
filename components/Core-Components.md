@@ -101,6 +101,12 @@ When `columns` is an object, each property's key represents the id and field of 
 and each value is the column definition object. When `columns` is an array,
 the numeric indices become the column IDs; fields must be specified within each definition.
 
+Generally, using object notation is slightly more concise and convenient.
+However, it's worth noting that doing so relies on the order of enumeration
+employed by the JavaScript runtime.  Typically this isn't a problem, as it
+matches the order in which properties are specified, but one common exception is
+in the case of keys coercible to numbers.
+
 For example, we could create a grid like so:
 
 ```js
@@ -147,7 +153,8 @@ Alternatively, the same columns as above could be defined in an array, as follow
     ];
 ```
 
-Each column definition object may have the following properties (all are optional):
+Each individual column definition object may have the following properties
+(all are optional):
 
 * `field`: The property from the object in the list to display in the
   body of the grid (unless otherwise overridden via the `get` function, explained below).
