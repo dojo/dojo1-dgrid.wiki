@@ -74,6 +74,18 @@ augmented with an `edit(cell)` method, which will activate/focus the specified
 cell (which can be a cell object from `grid.cell()`, or a DOM node or event
 resolvable to one).
 
+The editor plugin emits one custom event, `dgrid-datachange`, generally whenever
+an editor field loses focus after its value is changed.  This event includes
+the following properties:
+
+* `grid` - a reference to the grid instance
+* `cell` - a reference to the `cell` object as reported by the `grid.cell` method
+* `oldValue` - the value before the edit occurred
+* `value` - the value after the edit occurred
+
+This event bubbles and is cancelable; if the event is canceled, the modification
+will be reverted.
+
 For examples of editor in use, see the various `editor` test pages,
 as well as the `GridFromHtml_editors` test page for declarative examples.
 

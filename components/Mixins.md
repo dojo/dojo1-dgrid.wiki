@@ -158,3 +158,8 @@ When used with grids, this mixin references the `cellNavigation` property of
 the grid instance, to determine whether keyboard navigation and focus should
 operate at the individual cell level (`true`, the default) or at the row level
 (`false`).
+
+The Keyboard mixin emits two custom events, `dgrid-cellfocusin` and
+`dgrid-cellfocusout`, when keyboard navigation occurs.  Both events include a
+`cell` property referencing the DOM node which gained or lost focus.
+These events also bubble, allowing use within delegated handlers.
