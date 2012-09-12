@@ -8,9 +8,10 @@ css/image resources also live under respective `test/extensions` and
 ## ColumnReorder
 
 The ColumnReorder extension adds the ability to reorder the columns of a grid
-via drag'n'drop operations on column headers.  Note that currently this is
-only supported for simple column layouts involving a single sub-row and no
-columnsets.
+via drag'n'drop operations on column headers.
+
+In the case of more complex grid structures, note that reordering is only
+supported between columns within the same subrow or columnset.
 
 This extension supports an additional `reorderable` property in column definitions;
 if explicitly set to `false`, that particular column's header node will not be
