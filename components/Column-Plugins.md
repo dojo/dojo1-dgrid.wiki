@@ -142,6 +142,10 @@ definition object:
   the logic for rendering the expando icon beside each tree cell's content.
 * `indentWidth`: the number of pixels to indent each nested level of children;
   the default is `9`.
+* `allowDuplicates`: If this is set to `true`, a single object (and single id)
+  can be used in multiple places in a tree structure. However, enabling this
+  means that `grid.row(id)` will only return top-level objects (since it can't
+  disambiguate other levels). The default is `false`.
 
 When the tree plugin is applied to a column, the parent grid is augmented with
 an `expand(row, expand)` method, which can be used to programmatically expand or
