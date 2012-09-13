@@ -71,7 +71,15 @@ var grid = new (declare([Grid, ColumnSet]))({
 }, "grid");
 ```
 
-More concrete examples can be found in the `complex_column.html` test page.
+The ColumnSet mixin defines the following additional instance method:
+
+* `styleColumnSet(columnsetId, css)`: Programmatically adds styles to a
+  columnset, by injecting a rule into a stylesheet in the document.  Returns a
+  handle with a `remove` function, which can be called to later remove the added
+  style rule.
+
+More concrete examples of ColumnSet usage can be found in the
+`complex_column.html` test page.
 
 ## Selection
 
