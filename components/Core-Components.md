@@ -330,6 +330,30 @@ OnDemandList inherits the following properties and methods from \_StoreMixin:
 * `revert()`: Clears the dirty data hash without updating the store, and
   refreshes the component.
 
+In addition, it implements the following properties:
+
+* `minRowsPerPage`: The minimum number of items that will be requested at one
+  time while scrolling; default is `25`.
+* `maxRowsPerPage`: The maximum number of items that will be requested at one
+  time while scrolling; default is `100`.
+* `maxEmptySpace`: The maximum size (in pixels) of unrendered space below or
+  above the rendered portion of the component; default is `Infinity`, which
+  indicates that the size of unrendered space should approximate the total space
+  which would be occupied by all items in the result set.
+* `bufferRows`: The number of rows to keep rendered beyond each end of the
+  currently visible area of the component; default is `10`.
+* `farOffRemoval`: The minimum distance (in pixels) which must exist between
+  the currently visible area and previously-rendered rows before they are
+  removed from the DOM; default is `10000`, but this can easily be reduced based
+  on a known maximum height in cases where keeping fewer nodes in the DOM is
+  preferable.
+* `queryRowsOverlap`: Specifies the number of items to "overlap" between queries,
+  which helps ensure consistency of observed updates to items at page boundaries.
+  The default is `1`.
+* `pagingDelay`: Specifies the minimum number of milliseconds between processing
+  of scroll position changes (and thus also potential store requests when
+  scrolling rapidly); default is `15`.
+
 ## OnDemandGrid
 
 This module is simply the composition of Grid and OnDemandList.
