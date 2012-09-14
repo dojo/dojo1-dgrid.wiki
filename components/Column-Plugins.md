@@ -38,8 +38,9 @@ changes can then be saved back to the store based on edits performed in the grid
 The editor plugin recognizes the following additional properties on the column
 definition object:
 
-* `editor`: Either a string or a Dijit widget constructor, specifying what type
-  of standard HTML input or widget to use, respectively.
+* `editor`: One of the following:
+    * a string specifying a type of standard HTML input to create
+    * a Dijit widget constructor to instantiate
 * `editOn`: A string containing the event (or multiple events, comma-separated)
   upon which the editor should activate.  If unspecified, editors are always
   displayed in this column's cells.
