@@ -110,7 +110,7 @@ grid.on("dgrid-deselect", function(event){
 });
 ```
 
-The following properties and methods are added by the Selection plugin:
+The following properties and methods are added by the Selection mixin:
 
 * `selection`: The object containing the IDs of the selected objects.
 * `selectionMode`: A string indicating the mode of selection.
@@ -167,7 +167,12 @@ the grid instance, to determine whether keyboard navigation and focus should
 operate at the individual cell level (`true`, the default) or at the row level
 (`false`).
 
-The Keyboard mixin emits two custom events, `dgrid-cellfocusin` and
+The Keyboard mixin exposes two methods on the Grid instance for programmatically
+focusing rows or cells: `focus` and `focusHeader`.  Both of these methods accept
+a single argument which will be resolved via `grid.row` if `cellNavigation` is
+`false`, or `grid.cell` if `cellNavigation` is `true`.
+
+The Keyboard mixin also emits two custom events, `dgrid-cellfocusin` and
 `dgrid-cellfocusout`, when keyboard navigation occurs.  Both events include a
 `cell` property referencing the DOM node which gained or lost focus.
 These events also bubble, allowing use within delegated handlers.
