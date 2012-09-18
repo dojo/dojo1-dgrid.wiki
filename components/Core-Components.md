@@ -49,13 +49,20 @@ methods:
   perform cleanup logic when an individual row is removed.
 * `set("sort", property, descending)`: This can be called to sort the List by a given
   property; if the second parameter is passed `true`, the sort will be in descending order.
-  `get("sort")` can be used to retrieve the current sort options normalized into
-  an array of sort criteria (the format expected by stores' `queryOptions`).
-  The Grid and OnDemandList modules further extend this functionality.
+  Multiple sort criteria can be specified in the format expected by stores'
+  `queryOptions` (an array of objects with `attribute` and `descending` properties);
+  this is also the format `get("sort")` will return in.
+  The Grid and OnDemandList modules further extend sort functionality.
 * `showHeader`: Whether to display the header area; normally `false` for lists
-  and `true` for grids.
+  and `true` for grids.  Can be reset later via `set("showHeader", ...)`.
 * `showFooter`: Whether to display the footer area; `false` by default, but
-  enabled and used by some extensions (e.g. Pagination).
+  enabled and used by some extensions (e.g. Pagination).  Can be reset later
+  via `set("showFooter", ...)`.
+* `scrollTo(options)`: scrolls to a given point in the grid.  Accepts
+    `x` and `y` properties; if one is not given, position along that axis is not
+    modified.
+* `getScrollPosition()`: returns the current position that the grid is scrolled
+    to, in the form of an object containing `x` and `y` properties.
 
 Lists, as well as all other dgrid components, maintain the following DOM
 references:
