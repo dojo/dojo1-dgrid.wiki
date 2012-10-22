@@ -260,10 +260,16 @@ HTML tables by using the `GridWithColumnSetsFromHtml` module.  ColumnSets are
 expressed in HTML via `colgroup` tags.  See the `complex_columns.html` test
 page for an example of this as well.
 
-### Using GridFromHtml with the Dojo Parser
+### Dojo 1.7 Note: Using GridFromHtml with the Dojo Parser
+
+The following note applies to Dojo 1.7 only; in Dojo 1.8 this becomes easier
+thanks to `data-dojo-type` supporting module IDs (see
+[Dojo ticket #13778](http://bugs.dojotoolkit.org/ticket/13778)).
+Additionally, `data-dojo-mixins` can be used to declaratively compose dgrid
+instances including mixins.
 
 Using the parser in Dojo 1.7 with modules designed purely in the AMD format can
-be a bit unwieldy, since at this time the parser still expects `data-dojo-type`
+be a bit unwieldy, since the parser still expects `data-dojo-type`
 values to reference variables accessible from the global context.  While existing
 Dojo 1.x components currently continue to expose globals, dgrid does not do so
 by default, since it is written purely in AMD format.  Thus, when intending to
@@ -280,11 +286,6 @@ function(GridFromHtml, parser, ...) {
 
 This can be seen in practice in some of the test pages, such as
 `GridFromHtml.html` and `dijit_layout.html`.
-
-Note that using AMD modules with the Dojo parser should become easier in
-Dojo 1.8, which plans to introduce some level of module ID support to the
-`data-dojo-type` attribute; see
-[Dojo ticket #13778](http://bugs.dojotoolkit.org/ticket/13778).
 
 ## OnDemandList
 
