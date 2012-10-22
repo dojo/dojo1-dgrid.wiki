@@ -325,8 +325,6 @@ OnDemandList inherits the following properties and methods from \_StoreMixin:
 * `set("store", store[, query[, queryOptions]])`: Specifies a new store
   (and optionally, also `query` and `queryOptions`) for the list to reference.
 * `refresh()`: Clears the component and re-requests the initial page of data.
-* `renderQuery(query)`: Renders the given query into the list.  Called
-  automatically upon refresh.
 * `set("sort", property, descending)`: \_StoreMixin's version of this defers
   sorting to the store.
 * `updateDirty(id, field, value)`: Updates an entry in the component's dirty
@@ -337,12 +335,12 @@ OnDemandList inherits the following properties and methods from \_StoreMixin:
 * `revert()`: Clears the dirty data hash without updating the store, and
   refreshes the component.
 
-In addition, it implements the following properties:
+In addition, it implements the following properties and methods:
 
 * `minRowsPerPage`: The minimum number of items that will be requested at one
   time while scrolling; default is `25`.
 * `maxRowsPerPage`: The maximum number of items that will be requested at one
-  time while scrolling; default is `100`.
+  time while scrolling; default is `250`.
 * `maxEmptySpace`: The maximum size (in pixels) of unrendered space below or
   above the rendered portion of the component; default is `Infinity`, which
   indicates that the size of unrendered space should approximate the total space
@@ -351,7 +349,7 @@ In addition, it implements the following properties:
   currently visible area of the component; default is `10`.
 * `farOffRemoval`: The minimum distance (in pixels) which must exist between
   the currently visible area and previously-rendered rows before they are
-  removed from the DOM; default is `10000`, but this can easily be reduced based
+  removed from the DOM; default is `2000`, but this can be adjusted based
   on a known maximum height in cases where keeping fewer nodes in the DOM is
   preferable.
 * `queryRowsOverlap`: Specifies the number of items to "overlap" between queries,
@@ -360,6 +358,8 @@ In addition, it implements the following properties:
 * `pagingDelay`: Specifies the minimum number of milliseconds between processing
   of scroll position changes (and thus also potential store requests when
   scrolling rapidly); default is `15`.
+* `renderQuery(query)`: Renders the given query into the list.  Called
+  automatically upon refresh.
 
 ## OnDemandGrid
 
