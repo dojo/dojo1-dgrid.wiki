@@ -118,6 +118,15 @@ in the arguments object passed to the constructor:
   `rowsPerPage` property in a drop-down. If unspecified or empty, no drop-down
   is displayed.
 
+### I18n
+
+The Pagination extension retrieves the strings for various parts of its UI from
+resources in `dgrid/extensions/nls`, via the `dojo/i18n!` plugin.  These strings
+are stored in an `i18nPagination` property on the grid instance, and can be
+overridden if desired.  The optimal point in the lifecycle to override any i18n
+strings would be in `postMixInProperties`, or in `buildRendering` *before*
+calling `this.inherited(arguments)`.
+
 ## DijitRegistry
 
 The DijitRegistry extension adds a couple of considerations for working with
