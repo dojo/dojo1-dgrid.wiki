@@ -118,6 +118,10 @@ in the arguments object passed to the constructor:
   `rowsPerPage` property in a drop-down. If unspecified or empty, no drop-down
   is displayed.
 
+In addition to these properties, the Pagination extension also inherits
+properties and members supported by `dgrid/_StoreMixin`; for details,
+see the first list under OnDemandList in [[Core Components]].
+
 ### I18n
 
 The Pagination extension retrieves the strings for various parts of its UI from
