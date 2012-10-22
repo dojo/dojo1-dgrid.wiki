@@ -19,7 +19,7 @@ require(["dgrid/List"], function(List){
 });
 ```
 
-### List APIs
+### APIs
 
 The base List class (inherited by all other classes) exposes the following
 methods:
@@ -83,6 +83,8 @@ references:
 
 Grid extends List to provide tabular display of data items, with different fields
 arranged into columns.
+
+### APIs
 
 In addition to the List methods outlined above, Grid also exposes the following:
 
@@ -160,6 +162,23 @@ Alternatively, the same columns as above could be defined in an array, as follow
     ];
 ```
 
+A column definition may also be specified simply as a string, in which case
+the value of the string is interpreted as the label of the column.
+Thus, the simplest column structures can be more succinctly written:
+
+```js
+var grid = new Grid({
+    columns: {
+        first: "First Name",
+        last: "Last Name",
+        ...
+    },
+    ...
+}, ...);
+```
+
+### Column Definition Properties
+
 Each individual column definition object may have the following properties
 (all are optional):
 
@@ -197,22 +216,9 @@ Each individual column definition object may have the following properties
   the column's header cell. Like `renderCell`, this may either operate on the
   node directly, or return a node to be placed within it.
 
-A column definition may also be specified simply as a string, in which case
-the value of the string is interpreted as the label of the column.
-Thus, the simplest column structures can be more succinctly written:
+### Subrows
 
-```js
-var grid = new Grid({
-    columns: {
-        first: "First Name",
-        last: "Last Name",
-        ...
-    },
-    ...
-}, ...);
-```
-
-The Grid component also supports structures with multiple "sub-rows";
+The Grid component also supports structures with multiple "subrows";
 that is, it supports the idea of rendering multiple rows for each data item.
 Specification of multiple subrows is very much like specifying columns, except
 that one uses the `subRows` property instead of `columns`, and it receives an
@@ -304,6 +310,8 @@ its display up to date with any changes that occur in the store after the items
 are rendered.  The [`dojo/store/Observable`](http://dojotoolkit.org/reference-guide/dojo/store/Observable.html)
 module can prove useful for adding this functionality.
 
+### _StoreMixin APIs
+
 OnDemandList inherits the following properties and methods from \_StoreMixin:
 
 * `noDataMessage`: An optional message to be displayed when no results are
@@ -335,7 +343,10 @@ OnDemandList inherits the following properties and methods from \_StoreMixin:
 * `revert()`: Clears the dirty data hash without updating the store, and
   refreshes the component.
 
-In addition, it implements the following properties and methods:
+### OnDemandList APIs
+
+OnDemandList also implements the following properties and methods, in addition
+to those inherited from \_StoreMixin:
 
 * `minRowsPerPage`: The minimum number of items that will be requested at one
   time while scrolling; default is `25`.
@@ -360,6 +371,17 @@ In addition, it implements the following properties and methods:
   scrolling rapidly); default is `15`.
 * `renderQuery(query)`: Renders the given query into the list.  Called
   automatically upon refresh.
+
+### Events
+
+If something should go wrong within OnDemandList's logic, \_StoreMixin is
+equipped to emit a `dgrid-error` event, including the following properties:
+
+* `grid`: The Grid (or List) instance on which the error occurred
+* `error`: The error which occurred
+
+OnDemandList emits a `dgrid-error` event for any error that occurs while
+querying the store for data in reaction to scrolling or a `refresh` call.
 
 ## OnDemandGrid
 

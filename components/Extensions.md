@@ -13,9 +13,13 @@ via drag'n'drop operations on column headers.
 In the case of more complex grid structures, note that reordering is only
 supported between columns within the same subrow or columnset.
 
+### Additional Column Definition Properties
+
 This extension supports an additional `reorderable` property in column definitions;
 if explicitly set to `false`, that particular column's header node will not be
 treated as a viable DnD item.
+
+### Events
 
 The ColumnReorder extension emits a `dgrid-columnreorder` event whenever the
 user triggers a column reorder operation.  This event includes the following
@@ -43,6 +47,8 @@ This extension adds a menu accessible from the top right corner of the grid
 each column in the grid.  These can be checked or unchecked to show or hide
 individual columns, respectively.
 
+### Additional Column Definition Properties
+
 The ColumnHider module adds support for the following column definition properties:
 
 * `hidden`: If `true`, the column in question will be initially hidden, but can
@@ -50,6 +56,18 @@ The ColumnHider module adds support for the following column definition properti
 * `unhidable`: If `true`, the column in question will not be listed in the
   menu, denying access to toggle its appearance.  This can be particularly
   useful for a selector column which should always be shown, for example.
+
+### Events
+
+The ColumnHider module will emit the following event:
+
+* `dgrid-columnstatechange`: Emitted when a column is hidden or shown via the
+  ColumnHider popup.  Includes the following properties:
+    * `grid`: The Grid instance in which this event occurred
+    * `column`: The column definition object representing the column that was
+      hidden or shown
+    * `hidden`: Boolean representing the new state of the column: `true` if
+      hidden, `false` if shown
 
 ## CompoundColumns
 
@@ -121,6 +139,12 @@ in the arguments object passed to the constructor:
 In addition to these properties, the Pagination extension also inherits
 properties and members supported by `dgrid/_StoreMixin`; for details,
 see the first list under OnDemandList in [[Core Components]].
+
+### Events
+
+Like OnDemandList, the Pagination extension will emit a `dgrid-error` event
+for any error which occurs while attempting to query the store in response to
+user interaction.
 
 ### I18n
 

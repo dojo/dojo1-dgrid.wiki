@@ -71,15 +71,17 @@ var grid = new (declare([Grid, ColumnSet]))({
 }, "grid");
 ```
 
+More concrete examples of ColumnSet usage can be found in the
+`complex_column.html` test page.
+
+### APIs
+
 The ColumnSet mixin defines the following additional instance method:
 
 * `styleColumnSet(columnsetId, css)`: Programmatically adds styles to a
   columnset, by injecting a rule into a stylesheet in the document.  Returns a
   handle with a `remove` function, which can be called to later remove the added
   style rule.
-
-More concrete examples of ColumnSet usage can be found in the
-`complex_column.html` test page.
 
 ## Selection
 
@@ -110,6 +112,8 @@ grid.on("dgrid-deselect", function(event){
 });
 ```
 
+### APIs
+
 The following properties and methods are added by the Selection mixin:
 
 * `selection`: The object containing the IDs of the selected objects.
@@ -139,6 +143,26 @@ The following properties and methods are added by the Selection mixin:
 The `select`, `deselect`, and `isSelected` methods can be passed any type of
 argument acceptable to List's `row` method.
 
+### Events
+
+As indicated above, the Selection mixin will emit two custom events:
+
+* `dgrid-selected`: Emitted when one or more rows are selected
+* `dgrid-deselected`: Emitted when one or more rows are deselected
+
+Note that this means that when a user interaction results in the selection
+being changed from one row to another, both events will be fired (with the
+`dgrid-deselected` event firing first).
+
+Both of these events expose the following properties:
+
+* `grid`: The Grid (or List) instance in which the event occurred
+* `rows`: Array containing any rows affected by the event
+* `parentType`: If the event was triggered by user interaction, this property
+  indicates what type of event originally triggered the event
+
+Note that `rows` is *always* an array, even if only one row was (de)selected.
+
 ## CellSelection
 
 The CellSelection mixin extends upon the functionality of the Selection mixin
@@ -167,12 +191,27 @@ the grid instance, to determine whether keyboard navigation and focus should
 operate at the individual cell level (`true`, the default) or at the row level
 (`false`).
 
-The Keyboard mixin exposes two methods on the Grid instance for programmatically
-focusing rows or cells: `focus` and `focusHeader`.  Both of these methods accept
-a single argument which will be resolved via `grid.row` if `cellNavigation` is
-`false`, or `grid.cell` if `cellNavigation` is `true`.
+### APIs
+
+The Keyboard mixin supports the following additional methods and properties:
+
+* `cellNavigation`: Boolean indicating whether keyboard navigation should occur
+  at the row or cell level.  Defaults to `true` (cell-level) for grids, `false`
+  (row-level) for lists.
+* `focus([target])`: Focuses the given target cell or row (depending on the
+  value of `cellNavigation`), or on the last focused target if none is provided.
+* `focusHeader([cell])`: Focuses the header row.  If `cellNavigation` is true,
+  will focus on the given cell, or the last header cell to be focused if none is
+  provided.
+
+### Events
 
 The Keyboard mixin also emits two custom events, `dgrid-cellfocusin` and
-`dgrid-cellfocusout`, when keyboard navigation occurs.  Both events include a
-`cell` property referencing the DOM node which gained or lost focus.
-These events also bubble, allowing use within delegated handlers.
+`dgrid-cellfocusout`, when keyboard navigation occurs.  Both events bubble, and
+include the following properties:
+
+* `grid`: The instance in which the event occurred
+* `row` or `cell` (depending on value of `cellNavigation` instance property):
+  A row or cell object representing the target of the event
+* `parentType`: If the event was triggered by user interaction, this property
+  indicates what type of event originally triggered the event

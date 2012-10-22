@@ -35,6 +35,11 @@ for a column.  When used in conjunction with a store-backed grid such as an
 OnDemandGrid, edited fields are directly correlated with the dirty state of the grid;
 changes can then be saved back to the store based on edits performed in the grid.
 
+For examples of editor in use, see the various `editor` test pages,
+as well as the `GridFromHtml_editors` test page for declarative examples.
+
+### Additional Column Definition Properties
+
 The editor plugin recognizes the following additional properties on the column
 definition object:
 
@@ -49,6 +54,8 @@ definition object:
   via `put-selector`; for widgets, the object will be passed to the widget constructor.
 * `autoSave`: If `true`, the grid's `save` method will be called as soon as a
   change is detected in an editor in this column.  Defaults to `false`.
+    * Note: if an error is encountered as a result of a store operation triggered
+      by `autoSave`, a `dgrid-error` event will be emitted.
 * `dismissOnEnter`: By default, pressing enter will store the current
   value in the grid's dirty data hash.  This can be undesirable particularly for
   textarea editors; setting this property to `false` will disable the behavior.
@@ -70,25 +77,27 @@ editor({
 editor({ /* rest of column definition here... */ }, "text", "dblclick")
 ```
 
+### Additional Grid APIs
+
 When the editor plugin is applied to one or more columns, the parent grid is
 augmented with an `edit(cell)` method, which will activate/focus the specified
 cell (which can be a cell object from `grid.cell()`, or a DOM node or event
 resolvable to one).
 
+### Events
+
 The editor plugin emits one custom event, `dgrid-datachange`, generally whenever
 an editor field loses focus after its value is changed.  This event includes
 the following properties:
 
-* `grid` - a reference to the grid instance
-* `cell` - a reference to the `cell` object as reported by the `grid.cell` method
-* `oldValue` - the value before the edit occurred
-* `value` - the value after the edit occurred
+* `grid`: The Grid instance in which the edit occurred
+* `cell`: The `cell` object to which the edit applied, as reported by the
+  `grid.cell` method
+* `oldValue`: The value before the edit occurred
+* `value`: The value after the edit occurred
 
 This event bubbles and is cancelable; if the event is canceled, the modification
 will be reverted.
-
-For examples of editor in use, see the various `editor` test pages,
-as well as the `GridFromHtml_editors` test page for declarative examples.
 
 ### Recommendations for the editOn property
 
@@ -131,6 +140,8 @@ changes to children can also be reflected as they occur.
 The store may also (optionally) provide a `mayHaveChildren(object)` method
 which returns a boolean indicating whether or not the row can be expanded.
 
+### Additional Column Definition Properties
+
 The tree plugin recognizes the following additional properties on the column
 definition object:
 
@@ -151,6 +162,8 @@ definition object:
   means that `grid.row(id)` will only return top-level objects (since it can't
   disambiguate other levels). The default is `false`.
 
+### Additional Grid APIs
+
 When the tree plugin is applied to a column, the parent grid is augmented with
 an `expand(row, expand)` method, which can be used to programmatically expand or
 collapse a row, given a row object (from `grid.row(target)`) or a `dgrid-row`
@@ -164,6 +177,15 @@ Used in conjunction with the Selection mixin, the selector plugin dedicates a
 column to the purpose of rendering a selector component, providing alternate
 means for selecting and deselecting rows in a grid.
 
+Note that a selector column can be used to allow selection even in a grid where
+`selectionMode` is set to `none`, in which case the controls in the selector
+column will be the only means by which a user may select or deselect rows.
+
+Also note that selector inputs will be disabled for rows for which `allowSelect`
+returns `false`.
+
+### Additional Column Definition Properties
+
 The selector plugin supports the following additional column definition property:
 
 * `selectorType`: Specifies the type of selector component to use.  Defaults to
@@ -172,10 +194,3 @@ The selector plugin supports the following additional column definition property
 
 Alternatively, `selectorType` may be specified as the second argument to
 the `selector` function instead of including it within the column definition.
-
-Note that a selector column can be used to allow selection even in a grid where
-`selectionMode` is set to `none`, in which case the controls in the selector
-column will be the only means by which a user may select or deselect rows.
-
-Also note that selector inputs will be disabled for rows for which `allowSelect`
-returns `false`.
