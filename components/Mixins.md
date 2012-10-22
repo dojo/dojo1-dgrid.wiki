@@ -84,7 +84,7 @@ More concrete examples of ColumnSet usage can be found in the
 ## Selection
 
 Adds selection capability to a list or grid. The resulting instance(s) will include
-a `selection` property representing the selected items.  This plugin will also
+a `selection` property representing the selected items.  This mixin will also
 fire batched `dgrid-select` and `dgrid-deselect` events, which will possess a
 `rows` property containing an array of Row objects (with `id`, `data`, and
 `element`). For example:
@@ -141,12 +141,12 @@ argument acceptable to List's `row` method.
 
 ## CellSelection
 
-The CellSelection plugin extends upon the functionality of the Selection plugin
+The CellSelection mixin extends upon the functionality of the Selection mixin
 to provide celection at the cell level instead.  Some key differences include:
 
 * The `selection` object now stores a hash of hashes, where the outer hash is
   keyed by item ID and the inner hash is keyed by column ID.
-* The `dgrid-selected` and `dgrid-deselected` events still fire, but include a
+* The `dgrid-select` and `dgrid-deselect` events still fire, but include a
   `cells` property containing an array of cell objects, rather than a `rows`
   property.
 * Whereas Selection's `select`, `deselect`, and `isSelected` methods look up the
