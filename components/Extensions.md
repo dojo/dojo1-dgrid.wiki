@@ -17,6 +17,16 @@ This extension supports an additional `reorderable` property in column definitio
 if explicitly set to `false`, that particular column's header node will not be
 treated as a viable DnD item.
 
+The ColumnReorder extension emits a `dgrid-columnreorder` event whenever the
+user triggers a column reorder operation.  This event includes the following
+properties:
+
+* `grid`: The grid instance in which the reorder operation took place
+* `subRow`: The specific subrow in which the reorder operation took place,
+  reflecting the new order
+* `column`: The column definition object representing the column which was
+  reordered
+
 ## ColumnResizer
 
 The ColumnResizer extension can be used to add column resizing functionality
