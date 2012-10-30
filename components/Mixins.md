@@ -166,7 +166,7 @@ Note that `rows` is *always* an array, even if only one row was (de)selected.
 ## CellSelection
 
 The CellSelection mixin extends upon the functionality of the Selection mixin
-to provide celection at the cell level instead.  Some key differences include:
+to provide selection at the cell level instead.  Some key differences include:
 
 * The `selection` object now stores a hash of hashes, where the outer hash is
   keyed by item ID and the inner hash is keyed by column ID.
