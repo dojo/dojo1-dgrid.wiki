@@ -147,8 +147,8 @@ argument acceptable to List's `row` method.
 
 As indicated above, the Selection mixin will emit two custom events:
 
-* `dgrid-selected`: Emitted when one or more rows are selected
-* `dgrid-deselected`: Emitted when one or more rows are deselected
+* `dgrid-select`: Emitted when one or more rows are selected
+* `dgrid-deselect`: Emitted when one or more rows are deselected
 
 Note that this means that when a user interaction results in the selection
 being changed from one row to another, both events will be fired (with the
