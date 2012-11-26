@@ -36,6 +36,28 @@ properties:
 The ColumnResizer extension can be used to add column resizing functionality
 (accessible via mouse or touch drag).
 
+### Additional Column Definition Properties
+
+The ColumnResizer extension adds support for the following column definition properties:
+
+* `resizable`: If `false`, prevents a given column from being resized; default is `true`.
+* `width`: Specifies an initial width for the column.  This is offered as a
+    convenience for dynamically restoring persisted column widths; in most
+    cases, column styling should still be done separately via CSS.
+
+### Events
+
+The ColumnResizer extension will emit the following event:
+
+* `dgrid-columnresize`: Emitted when a column is resized; may be canceled to
+    prevent the indicated resize from occurring.  Includes the following properties:
+    * `grid`: The Grid instance in which this event occurred
+    * `columnId`: The ID of the resized column, which can be used to retrieve the
+        column from `grid.columns`
+    * `width`: The new width of the column
+    * `parentType`: If the event was triggered by user interaction, this property
+        indicates what type of event originally triggered the event
+
 ## ColumnHider
 
 The ColumnHider extension adds the ability to dynamically hide or show columns
@@ -49,7 +71,7 @@ individual columns, respectively.
 
 ### Additional Column Definition Properties
 
-The ColumnHider module adds support for the following column definition properties:
+The ColumnHider extension adds support for the following column definition properties:
 
 * `hidden`: If `true`, the column in question will be initially hidden, but can
   be shown by opening the menu and checking its box.
@@ -59,7 +81,7 @@ The ColumnHider module adds support for the following column definition properti
 
 ### Events
 
-The ColumnHider module will emit the following event:
+The ColumnHider extension will emit the following event:
 
 * `dgrid-columnstatechange`: Emitted when a column is hidden or shown via the
   ColumnHider popup.  Includes the following properties:
