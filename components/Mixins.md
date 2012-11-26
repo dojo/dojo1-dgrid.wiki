@@ -132,7 +132,9 @@ The following properties and methods are added by the Selection mixin:
   defaults to `false`.
 * `allowSelect(row)`: Returns a boolean indicating whether the given `row` should
   be selectable; designed to be overridden.
-* `select(row[, toRow])`: Programmatically selects a row or range of rows.
+* `select(row[, toRow])`: Programmatically selects a row or range of rows;
+    `row` and `toRow` can each be a Row object or anything that resolves to one
+    via `grid.row()`.
 * `deselect(row[, toRow])`: Programmatically deselects a row or range of rows.
 * `selectAll()`: Programmatically selects all rows in the component. Note that
   only rows that have actually been loaded will be represented in the `selection`

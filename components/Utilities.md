@@ -5,12 +5,12 @@ utilities.
 
 ## util/mouse
 
-The `util/mouse` module defines a number of simulated events which are useful
+The `util/mouse` module defines a number of extension events which are useful
 in situations which require the mouse moving into and/or out of rows or cells.
-These scenarios warrant custom simulated events due to the often-problematic
+These scenarios warrant extension events due to the often-problematic
 bubbling nature of the `mouseover` and `mouseout` DOM events.
 
-The following simulated events are provided:
+The following extension events are provided:
 
 * `enterRow`: fires when the mouse moves into a row within the body of a list
   or grid.
@@ -23,6 +23,9 @@ The following simulated events are provided:
   a grid.
 * `leaveHeaderCell`: fires when the mouse moves out of a cell within the header
   of a grid.
+
+These extension events can be used as described in the respective section of the
+[`dojo/on` Reference Guide](http://dojotoolkit.org/reference-guide/1.8/dojo/on.html#extension-events).
 
 ## util/touch
 
