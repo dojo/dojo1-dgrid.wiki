@@ -36,6 +36,10 @@ methods:
     * `id`: the data object's id
     * `data`: the data object represented by the row
     * `element`: the row's DOM element
+* `up(row[, steps])`: Given a row object (or something that resolves to one via
+    the `row` method), returns a row object representing the row located `steps` rows above
+    (where `steps` defaults to 1)
+* `down(row[, steps])`: Same as `up()`, but operating downward
 * `on(event, listener)`: Basic event listener functionality;
   simply delegates to the top-level DOM element of the List, using standard `dojo/on` behavior.
 * `renderArray(array, beforeNode, options)`: This can be called to render an
@@ -96,8 +100,14 @@ In addition to the List methods outlined above, Grid also exposes the following:
       row the cell is within
     * `column`: the column definition object for the column the cell is within
     * `element`: the cell's DOM element
-* `column(target)`: Typically analogous to `cell(target).column`, but can
-  alternatively accept a column ID directly.
+* `left(cell[, steps])`: Given a cell object (or something that resolves to one via
+    the `cell` method), returns a cell object representing the cell located
+    `steps` cells to the left (where `steps` defaults to 1), wrapping to previous
+    rows if necessary
+* `right(cell[, steps])`: Same as `left()`, but operating towards the right,
+    wrapping to subsequent rows if necessary
+* `column(target)`: Returns the column definition object for the given column ID;
+    typically analogous to `cell(...).column`
 * `styleColumn(columnId, css)`: Programmatically adds styles to a column, by
   injecting a rule into a stylesheet in the document.  Returns a handle with a
   `remove` function, which can be called to later remove the added style rule.
