@@ -212,8 +212,8 @@ Each individual column definition object may have the following properties
 * `get(item)`: An optional function that, given a data item, will return the
   value to render in the cell.
 * `set(item)`: An optional function that, given a data item, will return the
-  value to put back to the associated store. If no value is returned, the data
-  item will be put back to the store.
+  value to set for that column on that item. If no value is returned, the
+  originally set value will be used.
 * `formatter(value)`: An optional function that, given the value to be displayed,
   will return a string of HTML for rendering.
 * `renderCell(object, value, node, options)`: An optional function that will be
