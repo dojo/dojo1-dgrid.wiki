@@ -6,7 +6,7 @@
 	* [[List]]
 	* [[Grid]]
 	* [[GridFromHtml]]
-	* [[OnDemandList / OnDemandGrid]]
+	* [[OnDemandList and OnDemandGrid]]
 	* [[_StoreMixin]]
 * Mixins
 	* [[ColumnSet]]
