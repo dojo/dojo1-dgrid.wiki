@@ -11,18 +11,18 @@ tree expander and the second column has a checkbox editor, we could do this:
 ```js
 require(["dgrid/OnDemandGrid", "dgrid/tree", "dgrid/editor"],
 function(Grid, tree, editor){
-    var grid = new Grid({
-        store: myHierarchicalStore, // a Dojo object store
-        columns: [
-            // first column will have a tree expander:
-            tree({label: "Name", field: "name"}),
-            // second column will render with a checkbox: 
-            editor({label: "A CheckBox", field: "bool"}, "checkbox"),
-            // just a normal column:
-            {label: "Type", field: "type"},
-            ...
-        ]
-    }, "grid");
+	var grid = new Grid({
+		store: myHierarchicalStore, // a Dojo object store
+		columns: [
+			// first column will have a tree expander:
+			tree({label: "Name", field: "name"}),
+			// second column will render with a checkbox: 
+			editor({label: "A CheckBox", field: "bool"}, "checkbox"),
+			// just a normal column:
+			{label: "Type", field: "type"},
+			...
+		]
+	}, "grid");
 });
 ```
 
@@ -44,8 +44,8 @@ The editor plugin recognizes the following additional properties on the column
 definition object:
 
 * `editor`: One of the following:
-    * a string specifying a type of standard HTML input to create
-    * a Dijit widget constructor to instantiate
+	* a string specifying a type of standard HTML input to create
+	* a Dijit widget constructor to instantiate
 * `editOn`: A string containing the event (or multiple events, comma-separated)
   upon which the editor should activate.  If unspecified, editors are always
   displayed in this column's cells.
@@ -54,8 +54,8 @@ definition object:
   via `put-selector`; for widgets, the object will be passed to the widget constructor.
 * `autoSave`: If `true`, the grid's `save` method will be called as soon as a
   change is detected in an editor in this column.  Defaults to `false`.
-    * Note: if an error is encountered as a result of a store operation triggered
-      by `autoSave`, a `dgrid-error` event will be emitted.
+	* Note: if an error is encountered as a result of a store operation triggered
+	  by `autoSave`, a `dgrid-error` event will be emitted.
 * `dismissOnEnter`: By default, pressing enter will store the current
   value in the grid's dirty data hash.  This can be undesirable particularly for
   textarea editors; setting this property to `false` will disable the behavior.
@@ -68,9 +68,9 @@ text field when a cell in the column is double-clicked:
 ```js
 // long version, everything in column def object
 editor({
-    editor: "text",
-    editOn: "dblclick",
-    /* rest of column definition here... */
+	editor: "text",
+	editOn: "dblclick",
+	/* rest of column definition here... */
 })
 
 // shorthand version, editor and editOn as arguments
@@ -113,15 +113,15 @@ it is possible to do something like the following:
 
 ```js
 require(
-    ["dgrid/OnDemandGrid", "dgrid/editor", "dojo/has" /*, ... */],
-    function(Grid, editor, has /*, ... */){
-        var columns = [
-            /* ... more columns here ... */
-            editor({ name: "name", label: "Editable Name" }, "text",
-                has("touch") ? "click" : "dblclick")
-        ];
-        /* ... create grid here ... */
-    }
+	["dgrid/OnDemandGrid", "dgrid/editor", "dojo/has" /*, ... */],
+	function(Grid, editor, has /*, ... */){
+		var columns = [
+			/* ... more columns here ... */
+			editor({ name: "name", label: "Editable Name" }, "text",
+				has("touch") ? "click" : "dblclick")
+		];
+		/* ... create grid here ... */
+	}
 );
 ```
 
