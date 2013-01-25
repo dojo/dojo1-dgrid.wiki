@@ -42,7 +42,7 @@ This wiki serves as the official source of dgrid documentation. It includes info
 ## Migrating from dojox/grid
 
 * [[API Comparison]]
-* Usage Comparison
+* [[Usage Comparison]]
 
 ## Changelogs
 
