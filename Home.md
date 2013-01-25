@@ -37,7 +37,7 @@
 * [[Styling dgrid]]
 * [[Limitations]]
 
-## Migrating from dojox/grid
+## Migrating from `dojox/grid`
 
 The pages in this section aim to detail functionality in dgrid primarily from
 the perspective of `dojox/grid` features.  While this section will thus be of
