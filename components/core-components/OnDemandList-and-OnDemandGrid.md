@@ -1,5 +1,3 @@
-# OnDemand Components
-
 ## OnDemandList
 
 OnDemandList extends List to provide on-demand lazy loading of data as the user
