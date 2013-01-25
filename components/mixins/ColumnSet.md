@@ -1,13 +1,6 @@
 # ColumnSet
 
-The ColumnSet module provides functionality which divides a grid's columns into
-multiple distinct sets, each of which manage their columns' horizontal scrolling
-independently.  This makes it possible to keep certain columns in view even while
-others are scrolled out of viewing range.
-
-When mixing in ColumnSet, instead of specifying `columns` or `subRows`, one
-specifies `columnSets`, which is essentially an array of `subRows`.  For example,
-in pseudocode:
+The ColumnSet module provides functionality which divides a grid's columns into multiple distinct sets, each of which manage their columns' horizontal scrolling independently.  This makes it possible to keep certain columns in view even while others are scrolled out of viewing range. When mixing in ColumnSet, instead of specifying `columns` or `subRows`, one specifies `columnSets`, which is essentially an array of `subRows`.  For example, in pseudocode:
 
 ```js
 var grid = new (declare([Grid, ColumnSet]))({
@@ -39,14 +32,13 @@ var grid = new (declare([Grid, ColumnSet]))({
 }, "grid");
 ```
 
-More concrete examples of ColumnSet usage can be found in the
-`complex_column.html` test page.
+More concrete examples of ColumnSet usage can be found in the `complex_column.html` test page.
 
 ## APIs
 
 The ColumnSet mixin defines the following additional instance method:
 
-* `styleColumnSet(columnsetId, css)`: Programmatically adds styles to a
-  columnset, by injecting a rule into a stylesheet in the document.  Returns a
-  handle with a `remove` function, which can be called to later remove the added
-  style rule.
+### Method Summary
+Method | Description
+------------ | -------------
+`styleColumnSet(columnsetId, css)`| Programmatically adds styles to a columnset, by injecting a rule into a stylesheet in the document.  Returns a handle with a `remove` function, which can be called to later remove the added style rule.

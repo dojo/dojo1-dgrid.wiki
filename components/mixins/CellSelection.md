@@ -1,8 +1,14 @@
 # CellSelection
 
-The CellSelection mixin extends upon the functionality of the Selection mixin
-to provide selection at the cell level instead.  Some key differences include:
+The CellSelection mixin extends upon the functionality of the Selection mixin to provide selection at the cell level instead.  Some key differences include:
 
+```js
+grid = declare([Grid, Keyboard, CellSelection])({
+    selectionMode: "single",
+});
+```
+
+## Differences from Selection mixin
 * The `selection` object now stores a hash of hashes, where the outer hash is
   keyed by item ID and the inner hash is keyed by column ID.
 * The `dgrid-select` and `dgrid-deselect` events still fire, but include a
