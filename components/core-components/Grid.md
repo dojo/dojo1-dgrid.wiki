@@ -1,7 +1,6 @@
 # Grid
 
-Grid extends List to provide tabular display of data items, with different fields
-arranged into columns.
+Grid extends List to provide tabular display of data items, with different fields arranged into columns.
 
 ```js
 require(["dgrid/Grid"], function(Grid){
