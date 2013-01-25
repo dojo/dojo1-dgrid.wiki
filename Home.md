@@ -37,7 +37,6 @@ This wiki serves as the official source of dgrid documentation. It includes info
 * [[Working with Widgets]]
 * [[Styling dgrid]]
 * [[Limitations]]
-* [[API Comparison]]
 
 ## Migrating from dojox/grid
 
