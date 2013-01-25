@@ -11,7 +11,7 @@
 	* [[ColumnSet]]
 	* [[Selection]]
 	* [[CellSelection]]
-	* [[KeyBoard]]
+	* [[Keyboard]]
 * Column Plugins
 	* [[editor]]
 	* [[tree]]
@@ -25,9 +25,9 @@
 	* [[DijitRegistry]]
 	* [[DnD]]
 * Utilities
-	* [[util/mouse]]
-	* [[util/touch]]
-	* [[util/misc]]
+	* [[mouse]]
+	* [[touch]]
+	* [[misc]]
 
 ## Usage
 
