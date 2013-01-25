@@ -1,5 +1,7 @@
 # dgrid Documentation
 
+This wiki serves as the official source of dgrid documentation. It includes information on dgrid's core components, as well as information on various mixins, plugins, and extensions that are available to further expand dgrid's default functionality. 
+
 ## Components
 
 * Core Components
@@ -29,7 +31,7 @@
 	* [[touch]]
 	* [[misc]]
 
-## Usage
+## Tutorials
 
 * [[Working with Events]]
 * [[Working with Widgets]]
