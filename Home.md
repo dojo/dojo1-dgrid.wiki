@@ -33,12 +33,16 @@ This wiki serves as the official source of dgrid documentation. It includes info
 
 ## Usage
 
-* [[Migrating from dojox/grid]]
 * [[Working with Events]]
 * [[Working with Widgets]]
 * [[Styling dgrid]]
 * [[Limitations]]
 * [[API Comparison]]
+
+## Migrating from dojox/grid
+
+* [[API Comparison]]
+* Usage Comparison
 
 ## Changelogs
 
