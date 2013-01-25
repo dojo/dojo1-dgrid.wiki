@@ -15,10 +15,10 @@ require(["dgrid/List"], function(List){
 
 ## APIs
 
-The base List class (inherited by all other classes) exposes specific methods and maintains the various key DOM references.
+The base List class (inherited by all other classes) exposes specific methods and maintains the various key DOM / property references.
 
 ### Method Summary
-method | description
+Method | Description
 ------------ | -------------
 `get(property)` | Returns the value of a given property. Supports custom getter implementations via the pattern `_getProperty` (which would map to `get("property")`).
 `set(property, value)` | Sets the value of a given property. Supports custom setter implementations via the pattern `_setProperty` (which would map to `set("property", ...)`).
@@ -30,15 +30,15 @@ method | description
 `renderRow(item, options)` | This method can be overridden to provide custom rendering logic for rows.  (The Grid module, introduced next, actually overrides this method.) `item` refers to the record from the grid’s data store for the row.
 `removeRow(rowElement, justCleanup)` | This method can be extended/aspected to perform cleanup logic when an individual row is removed.
 `set("sort", property, descending)` | This can be called to sort the List by a given property; if the second parameter is passed `true`, the sort will be in descending order. Multiple sort criteria can be specified in the format expected by stores' `queryOptions` (an array of objects with `attribute` and `descending` properties); this is also the format `get("sort")` will return in. The Grid and OnDemandList modules further extend sort functionality.
-`showHeader` | Whether to display the header area; normally `false` for lists and `true` for grids.  Can be reset later via `set("showHeader", ...)`.
-`showFooter` | Whether to display the footer area; `false` by default, but enabled and used by some extensions (e.g. Pagination).  Can be reset later via `set("showFooter", ...)`.
 `scrollTo(options)` | scrolls to a given point in the grid.  Accepts `x` and `y` properties; if one is not given, position along that axis is not modified.
 `getScrollPosition()` | returns the current position that the grid is scrolled to, in the form of an object containing `x` and `y` properties.
 
 ### Property Summary
-property | description
+Property | Description
 ----------- | -----------
 `domNode` | The top-level DOM node of the component (much like the `domNode` property of Dijit widgets).
+`showHeader` | Whether to display the header area; normally `false` for lists and `true` for grids.  Can be reset later via `set("showHeader", ...)`.
+`showFooter` | Whether to display the footer area; `false` by default, but enabled and used by some extensions (e.g. Pagination).  Can be reset later via `set("showFooter", ...)`.
 `headerNode` | The DOM node representing the header region; mainly applicable to grid components.
 `bodyNode` | The DOM node representing the body region (the area which will show rows for each item).
 `contentNode` | The DOM node immediately under the `bodyNode`, which may potentially be scrolled to accommodate more content than the component's height will allow to fit.
