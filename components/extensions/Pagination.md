@@ -29,12 +29,12 @@ The Pagination extension exposes the following properties, which can be specifie
 ### Property Summary
 Property | Description
 ----------- | -----------
-`rowsPerPage`: Number of items to show on a given page. Default: `10`
-`previousNextArrows`: Whether to show arrows which go to the previous/next pages when clicked. Default: `true`
-`firstLastArrows`: Whether to show arrows which jump to the first/last pages when clicked. Default: `false`
-`pagingLinks`: If a positive number is specified, renders a sequence of page numbers around the current page, and for the first and last pages.  The number specified indicates how many "neighbors" of the current page are rendered in *each* direction.  If `0` is specified, no page number sequence is rendered. Default: `2`
-`pagingTextBox`: Whether to show a textbox in place of the current page indicator, to allow immediately jumping to a specific page. Default: `false`
-`pageSizeOptions`: An optional array specifying choices to present for the `rowsPerPage` property in a drop-down. If unspecified or empty, no drop-down is displayed.
+`rowsPerPage`| Number of items to show on a given page. Default: `10`
+`previousNextArrows`| Whether to show arrows which go to the previous/next pages when clicked. Default: `true`
+`firstLastArrows`| Whether to show arrows which jump to the first/last pages when clicked. Default: `false`
+`pagingLinks`| If a positive number is specified, renders a sequence of page numbers around the current page, and for the first and last pages.  The number specified indicates how many "neighbors" of the current page are rendered in *each* direction.  If `0` is specified, no page number sequence is rendered. Default: `2`
+`pagingTextBox`| Whether to show a textbox in place of the current page indicator, to allow immediately jumping to a specific page. Default: `false`
+`pageSizeOptions`| An optional array specifying choices to present for the `rowsPerPage` property in a drop-down. If unspecified or empty, no drop-down is displayed.
 
 In addition to these properties, the Pagination extension also inherits properties and members supported by `dgrid/_StoreMixin`; for details, see the first list under OnDemandList in [[Core Components]].
 
