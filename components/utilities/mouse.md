@@ -1,9 +1,14 @@
 # util/mouse
 
-The `util/mouse` module defines a number of extension events which are useful
-in situations which require the mouse moving into and/or out of rows or cells.
-These scenarios warrant extension events due to the often-problematic
-bubbling nature of the `mouseover` and `mouseout` DOM events.
+The `util/mouse` module defines a number of extension events which are useful in situations which require the mouse moving into and/or out of rows or cells. These scenarios warrant extension events due to the often-problematic bubbling nature of the `mouseover` and `mouseout` DOM events.
+
+```js
+require(["dgrid/util/mouse"], function(misc){
+	// party, you have extra events
+});
+```
+
+## Events
 
 The following extension events are provided:
 
@@ -19,5 +24,4 @@ The following extension events are provided:
 * `leaveHeaderCell`: fires when the mouse moves out of a cell within the header
   of a grid.
 
-These extension events can be used as described in the respective section of the
-[`dojo/on` Reference Guide](http://dojotoolkit.org/reference-guide/1.8/dojo/on.html#extension-events).
+These extension events can be used as described in the respective section of the [`dojo/on` Reference Guide](http://dojotoolkit.org/reference-guide/1.8/dojo/on.html#extension-events).
