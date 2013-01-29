@@ -1,16 +1,23 @@
 # CellSelection
 
-The CellSelection mixin extends upon the functionality of the Selection mixin to provide selection at the cell level instead.  Some key differences include:
+The CellSelection mixin extends upon the functionality of the [[Selection]] mixin
+to provide selection at the cell level instead.
 
 ```js
-grid = declare([Grid, Keyboard, CellSelection])({
-    selectionMode: "single",
+require([
+	"dojo/_base/declare", "dgrid/OnDemandGrid", "dgrid/CellSelection"
+], function(declare, OnDemandGrid, CellSelection){
+    var grid = declare([OnDemandGrid, CellSelection])({
+        selectionMode: "single",
+        // ...
+    });
 });
 ```
 
 ## Differences from Selection mixin
-* The `selection` object now stores a hash of hashes, where the outer hash is
-  keyed by item ID and the inner hash is keyed by column ID.
+
+* The `selection` object stores a nested hash, where the outer hash is
+  keyed by item ID and the inner hashes are keyed by column ID.
 * The `dgrid-select` and `dgrid-deselect` events still fire, but include a
   `cells` property containing an array of cell objects, rather than a `rows`
   property.

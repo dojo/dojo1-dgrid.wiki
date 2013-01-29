@@ -1,40 +1,49 @@
 # editor
 
-The editor plugin provides the ability to render editor controls within cells for a column.  When used in conjunction with a store-backed grid such as an OnDemandGrid, edited fields are directly correlated with the dirty state of the grid; changes can then be saved back to the store based on edits performed in the grid.
+The editor plugin provides the ability to render editor controls within cells
+for a column. When used in conjunction with a store-backed grid such as an
+[[OnDemandGrid|OnDemandList and OnDemandGrid]], edited fields are directly
+correlated with the dirty state of the grid; changes can then be saved back to
+the store based on edits performed in the grid.
 
 ```js
 require([
-	"dgrid/OnDemandGrid","dgrid/editor", "dgrid/Keyboard", "dgrid/Selection", "dojo/_base/declare"
-], function(Grid, editor, Keyboard, Selection){
-	var StandardGrid = declare([Grid, Keyboard, Selection]);
-	var editGrid = new StandardGrid({
-		store: someStore,
+	"dojo/_base/declare", "dgrid/OnDemandGrid","dgrid/editor", "dgrid/Keyboard", "dgrid/Selection"
+], function(declare, OnDemandGrid, editor, Keyboard, Selection){
+	var editGrid = new (declare([OnDemandGrid, Keyboard, Selection]))({
+		store: myStore,
 		columns: [
-			{label: "Name", field:"name", sortable: false},
-			editor({label: "Visited", field: "bool", sortable: false}, "checkbox"),
-			{label:"Type", field:"type", sortable: false},
-			{label:"Population", field:"population"},
-			{label:"Timezone", field:"timezone"}
+			editor({
+                label: "Name",
+                field: "name",
+                editor: "text",
+                editOn: "dblclick"
+            }),
+			// ...
 		]
 	}, "editGrid");
 });
 ```
 
-For more examples of editor in use, see the various `editor` test pages, as well as the `GridFromHtml_editors` test page for declarative examples.
+For more examples of editor in use, see the various `editor` test pages, as well
+as the `GridFromHtml_editors` test page for declarative examples.
 
 ## Additional Column Definition Properties
 
-The editor plugin recognizes the following additional properties on the column definition object:
+The editor plugin supports the following additional column definition properties.
 
 Property | Description
------------ | -----------
-`editor`| One of the following: 1. a string specifying a type of standard HTML input to create, 2. a Dijit widget constructor to instantiate
-`editOn`| A string containing the event (or multiple events, comma-separated) upon which the editor should activate.  If unspecified, editors are always displayed in this column's cells.
-`editorArgs`| An object containing input attributes or widget arguments.  For HTML inputs, the object will have its key/value pairs applied as node attributes via `put-selector`; for widgets, the object will be passed to the widget constructor.
-`autoSave`:|If `true`, the grid's `save` method will be called as soon as a change is detected in an editor in this column.  Defaults to `false`. **Note:** if an error is encountered as a result of a store operation triggered by `autoSave`, a `dgrid-error` event will be emitted.
-`dismissOnEnter`| By default, pressing enter will store the current value in the grid's dirty data hash.  This can be undesirable particularly for textarea editors; setting this property to `false` will disable the behavior.
+-------- | -----------
+`editor` | The type of component to use for editors in this column; either a string specifying a type of standard HTML input to create, or a Dijit widget constructor to instantiate.
+`editOn` | A string containing the event (or multiple events, comma-separated) upon which the editor should activate.  If unspecified, editors are always displayed in this column's cells.
+`editorArgs` | An object containing input attributes or widget arguments.  For HTML inputs, the object will have its key/value pairs applied as node attributes via `put-selector`; for widgets, the object will be passed to the widget constructor.
+`autoSave` |If `true`, the grid's `save` method will be called as soon as a change is detected in an editor in this column.  Defaults to `false`. **Note:** if an error is encountered as a result of a store operation triggered by `autoSave`, a `dgrid-error` event will be emitted.
+`dismissOnEnter` | By default, pressing enter will store the current value in the grid's dirty data hash.  This can be undesirable particularly for textarea editors; setting this property to `false` will disable the behavior.
 
-For convenience, the `editor` and `editOn` properties may also be specified as the second and third arguments to the `editor` function. For example, both of the following would result in an editor which presents a text field when a cell in the column is double-clicked:
+For convenience, the `editor` and `editOn` properties may also be specified as
+the second and third arguments to the `editor` function. For example, both of
+the following would result in an editor which presents a text field when a cell
+in the column is double-clicked:
 
 ```js
 // long version, everything in column def object
@@ -50,11 +59,16 @@ editor({ /* rest of column definition here... */ }, "text", "dblclick")
 
 ## Additional Grid APIs
 
-When the editor plugin is applied to one or more columns, the parent grid is augmented with an `edit(cell)` method, which will activate/focus the specified cell (which can be a cell object from `grid.cell()`, or a DOM node or event resolvable to one).
+When the editor plugin is applied to one or more columns, the parent grid is
+augmented with an `edit(cell)` method, which will activate/focus the specified
+cell (which can be a cell object from `grid.cell()`, or a DOM node or event
+resolvable to one).
 
 ## Events
 
-The editor plugin emits one custom event, `dgrid-datachange`, generally whenever an editor field loses focus after its value is changed.  This event includes the following properties:
+The editor plugin emits one custom event, `dgrid-datachange`, generally whenever
+an editor field loses focus after its value is changed. This event includes the
+following properties:
 
 * `grid`: The Grid instance in which the edit occurred
 * `cell`: The `cell` object to which the edit applied, as reported by the
@@ -62,16 +76,25 @@ The editor plugin emits one custom event, `dgrid-datachange`, generally whenever
 * `oldValue`: The value before the edit occurred
 * `value`: The value after the edit occurred
 
-This event bubbles and is cancelable; if the event is canceled, the modification will be reverted.
+This event bubbles and is cancelable; if the event is canceled, the modification
+will be reverted.
 
 ## Recommendations for the editOn property
 
-If attempting to trigger an editor on focus (to accommodate keyboard and mouse), it is highly recommended to use dgrid's custom event, `dgrid-cellfocusin` instead of `focus`, to avoid confusion of events.  Note that this requires also mixing the Keyboard module into the Grid constructor. If touch input is a concern for activating editors, the easiest solution is to use the `click` event, which browsers on touch devices tend to normalize to fire on taps as well.  If a different event is desired for desktop browsers, it is possible to do something like the following:
+If attempting to trigger an editor on focus (to accommodate keyboard and mouse),
+it is highly recommended to use dgrid's custom event, `dgrid-cellfocusin`
+instead of `focus`, to avoid confusion of events. Note that this requires also
+mixing the Keyboard module into the Grid constructor.
+
+If touch input is a concern for activating editors, the easiest solution is to
+use the `click` event, which browsers on touch devices tend to normalize to fire
+on taps as well. If a different event is desired for desktop browsers, it is
+possible to do something like the following:
 
 ```js
 require(
 	["dgrid/OnDemandGrid", "dgrid/editor", "dojo/has" /*, ... */],
-	function(Grid, editor, has /*, ... */){
+	function(OnDemandGrid, editor, has /*, ... */){
 		var columns = [
 			/* ... more columns here ... */
 			editor({ name: "name", label: "Editable Name" }, "text",
@@ -82,4 +105,5 @@ require(
 );
 ```
 
-There are also a couple of useful simple gesture implementations available in the `util/touch` module, namely `tap` and `dbltap`.
+There are also a couple of useful simple gesture implementations available in
+the `util/touch` module, namely `tap` and `dbltap`.

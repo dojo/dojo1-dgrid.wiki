@@ -1,6 +1,9 @@
 # dgrid Documentation
 
-This wiki serves as the official source of dgrid documentation. It includes information on dgrid's core components, as well as information on various mixins, plugins, and extensions that are available to further expand dgrid's default functionality. 
+This wiki serves as the official source of dgrid documentation. It includes
+information on dgrid's core components, as well as information on various
+mixins, plugins, and extensions that are available to further expand dgrid's
+default functionality. 
 
 ## Components
 
@@ -44,5 +47,9 @@ This wiki serves as the official source of dgrid documentation. It includes info
 * [[Usage Comparison]]
 
 ## Changelogs
+
+**Note:** this section contains older changelogs; for the most recent changes,
+see [CHANGES.md](https://github.com/SitePen/dgrid/blob/master/CHANGES.md) in
+the dgrid package.
 
 * [[Beta Changelog]]

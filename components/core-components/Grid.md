@@ -1,6 +1,7 @@
 # Grid
 
-Grid extends List to provide tabular display of data items, with different fields arranged into columns.
+Grid extends List to provide tabular display of data items, with different
+fields arranged into columns.
 
 ```js
 require(["dgrid/Grid"], function(Grid){
@@ -19,24 +20,41 @@ require(["dgrid/Grid"], function(Grid){
 
 ## APIs
 
-In addition to the methods and properties inherited from `List`, the `Grid` component also exposes the following.
+In addition to the methods and properties inherited from [[List]], the Grid
+component also exposes the following.
 
 ### Method Summary
+
 Method | Description
------------- | -------------
-`cell(target[, columnId])` | Analogous to the `row` method, but at the `cell` level instead.  The `cell` method can look up based on an event or DOM element, or alternatively, a data item (or ID thereof) and the ID of a column. Returns an object containing the following properties: `row` - a Row object (as would be obtained from the `row` method) for the row the cell is within, `column` - the column definition object for the column the cell is within, `element`- the cell's DOM element
-`left(cell[, steps])` | Given a cell object (or something that resolves to one via the `cell` method), returns a cell object representing the cell located `steps` cells to the left (where `steps` defaults to 1), wrapping to previous rows if necessary
-`right(cell[, steps])` | Same as `left()`, but operating towards the right, wrapping to subsequent rows if necessary
-`column(target)` | Returns the column definition object for the given column ID; typically analogous to `cell(...).column`
+------ | -------------
+`cell(target[, columnId])` | Analogous to the `row` method, but at the `cell` level instead.  The `cell` method can look up based on an event or DOM element, or alternatively, a data item (or ID thereof) and the ID of a column. Returns an object containing the following properties: `row` - a Row object (as would be obtained from the `row` method) for the row the cell is within, `column` - the column definition object for the column the cell is within, `element`- the cell's DOM element.
+`column(target)` | Returns the column definition object for the given column ID; typically analogous to `cell(...).column`.
+`left(cell[, steps])` | Given a cell object (or something that resolves to one via the `cell` method), returns a cell object representing the cell located `steps` cells to the left (where `steps` defaults to 1), wrapping to previous rows if necessary.
+`right(cell[, steps])` | Same as `left()`, but operating towards the right, wrapping to subsequent rows if necessary.
 `styleColumn(columnId, css)` | Programmatically adds styles to a column, by injecting a rule into a stylesheet in the document.  Returns a handle with a`remove` function, which can be called to later remove the added style rule.
+
+By default, the Grid renders a header, containing cells which display the label
+of each column. This can be disabled by setting `showHeader: false` in the
+arguments object to the Grid; it can also be changed later using
+`set("showHeader", ...)`.
 
 ## Specifying grid columns
 
-In the simplest cases, the columns of the grid are defined via the `columns` property. This property can be a hash (object) or array, containing column definition objects. When `columns` is an object, each property's key represents the id and field of the column, and each value is the column definition object. When `columns` is an array, the numeric indices become the column IDs; fields must be specified within each definition.
+In the simplest cases, the columns of the grid are defined via the `columns`
+property. This property can be a hash (object) or array, containing column
+definition objects. When `columns` is an object, each property's key represents
+the id and field of the column, and each value is the column definition object.
+When `columns` is an array, the numeric indices become the column IDs; fields
+must be specified within each definition.
 
-Generally, using object notation is slightly more concise and convenient. However, it's worth noting that doing so relies on the order of enumeration employed by the JavaScript runtime.  Typically this isn't a problem, as it matches the order in which properties are specified, but one common exception is in the case of keys coercible to numbers.
+Generally, using object notation is slightly more concise and convenient.
+However, it's worth noting that doing so relies on the order of enumeration
+employed by the JavaScript runtime. Typically this isn't a problem, as it
+matches the order in which properties are specified, but one common exception is
+in the case of keys coercible to numbers.
 
 ### Columns using an object
+
 This is an example of a `Grid` using object column definitions:
 
 ```js
@@ -62,7 +80,9 @@ require(["dgrid/Grid"], function(Grid){
 ```
 
 ### Columns using an array
-Alternatively, the same columns as above could be defined in an array, as follows:
+
+Alternatively, the same columns as above could be defined in an array, as
+follows:
 
 ```js
     var columns = [
@@ -85,7 +105,10 @@ Alternatively, the same columns as above could be defined in an array, as follow
 ```
 
 ### Column shorthand
-A column definition may also be specified simply as a string, in which case the value of the string is interpreted as the label of the column. Thus, the simplest column structures can be more succinctly written:
+
+A column definition may also be specified simply as a string, in which case the
+value of the string is interpreted as the label of the column. Thus, the
+simplest column structures can be more succinctly written:
 
 ```js
 var grid = new Grid({
@@ -99,11 +122,12 @@ var grid = new Grid({
 ```
 
 ### Column Definition Properties
+
 Each individual column definition object may have the following properties
 (all are optional):
 
 Property | Description
------------- | -------------
+-------- | -------------
 `field` | The property from the object in the list to display in the body of the grid (unless otherwise overridden via the `get` function, explained below). In cases where `columns` is passed an object, the key of each property represents the field name, and thus this property is normally ommitted.
 `label` | The label to show in the header of the grid. Defaults to the value of `field`.
 `className` | A CSS class to assign to the cells in the column.  If unspecified, a default class name of the form `field-<field>` is used, where `<field>` is the value of the `field` property.
@@ -117,27 +141,28 @@ Property | Description
 
 ## Subrows
 
-The Grid component also supports structures with multiple "subrows"; that is, it supports the idea of rendering multiple rows for each data item. Specification of multiple subrows is very much like specifying columns, except that one uses the `subRows` property instead of `columns`, and it receives an array of columns objects/arrays. Both the `columns` and `subRows` properties can be later reset by using the central `set` method.
+The Grid component also supports structures with multiple "subrows"; that is, it
+supports the idea of rendering multiple rows for each data item. Specification
+of multiple subrows is very much like specifying columns, except that one uses
+the `subRows` property instead of `columns`, and it receives an array of columns
+objects/arrays. Both the `columns` and `subRows` properties can be later reset
+by using the central `set` method.
 
 ```js
 require([
-    "dgrid/OnDemandGrid",
-    "dgrid/Keyboard",
-    "dgrid/Selection"
-],function(OnDemandGrid, Keyboard, Selection){
-    var grid = new declare([OnDemandGrid, Keyboard, Selection])({
-    subRows: [
-        [
-            { field: "id", label: "ID" },
-            { field: "name", label: "Name" }
+    "dgrid/Grid"
+],function(Grid){
+    var grid = new Grid({
+        subRows: [
+            [
+                { field: "id", label: "ID" },
+                { field: "name", label: "Name" }
+            ],
+            [
+                { field: "description", label: "Description", colSpan: 2 }
+            ]
         ],
-        [
-            { field: "description", label: "Description", colSpan: 2 }
-        ]
-    ],
-    store: memoryStore
-}, "grid");
+        store: memoryStore
+    }, "grid");
 });
 ```
-
-By default, the Grid renders a header, containing cells which display the label of each column.  This can be disabled by setting `showHeader: false` in the arguments object to the Grid; it can also be changed later using `set("showHeader", ...)`.
