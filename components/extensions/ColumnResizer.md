@@ -9,7 +9,7 @@ require([
 	var columns = {
 		col1: {
 			label: "Column1",
-			resizable: true
+			resizable: false
 		},
 		col2: "Column 2"
 	};

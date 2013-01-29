@@ -9,7 +9,7 @@ require([
 	var columns = {
 		col1: {
 			label: "Column1",
-			reorderable: true
+			reorderable: false
 		},
 		col2: "Column 2"
 	};

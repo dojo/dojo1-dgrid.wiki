@@ -119,4 +119,25 @@ Property | Description
 
 The Grid component also supports structures with multiple "subrows"; that is, it supports the idea of rendering multiple rows for each data item. Specification of multiple subrows is very much like specifying columns, except that one uses the `subRows` property instead of `columns`, and it receives an array of columns objects/arrays. Both the `columns` and `subRows` properties can be later reset by using the central `set` method.
 
+```js
+require([
+    "dgrid/OnDemandGrid",
+    "dgrid/Keyboard",
+    "dgrid/Selection"
+],function(OnDemandGrid, Keyboard, Selection){
+    var grid = new declare([OnDemandGrid, Keyboard, Selection])({
+    subRows: [
+        [
+            { field: "id", label: "ID" },
+            { field: "name", label: "Name" }
+        ],
+        [
+            { field: "description", label: "Description", colSpan: 2 }
+        ]
+    ],
+    store: memoryStore
+}, "grid");
+});
+```
+
 By default, the Grid renders a header, containing cells which display the label of each column.  This can be disabled by setting `showHeader: false` in the arguments object to the Grid; it can also be changed later using `set("showHeader", ...)`.
