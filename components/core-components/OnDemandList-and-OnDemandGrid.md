@@ -6,13 +6,13 @@ viewing large sets of data in scalable manner.
 
 ```js
 require(["dgrid/OnDemandList", "put-selector/put"], function(List, put){
-	var list = new List({
-		store: myStore, // a Dojo object store
-		renderRow: function(object, options){
-			// Override renderRow to accommodate store items
-			return put("div", object.myField);
-		}
-	});
+    var list = new List({
+        store: myStore, // a Dojo object store
+        renderRow: function(object, options){
+            // Override renderRow to accommodate store items
+            return put("div", object.myField);
+        }
+    });
 });
 ```
 
@@ -23,14 +23,14 @@ This module is simply the composition of [[Grid]] and OnDemandList. For example:
 ```js
 define(["dgrid/OnDemandGrid"], function(Grid){
     grid = new Grid({
-            store: myStore, // a Dojo object store
-            columns: [
-                {label: "Column 1", field: "col1", sortable: false},
-                {label: "Column 2", field: "col2"},
-                ...
-            ]
-        }, "grid");
-    ...
+		store: myStore, // a Dojo object store
+		columns: [
+            {label: "Column 1", field: "col1", sortable: false},
+            {label: "Column 2", field: "col2"},
+            // ...
+		]
+	}, "grid");
+    // ...
 });
 ```
 
@@ -71,6 +71,7 @@ Property | Description
 `queryRowsOverlap` | Specifies the number of items to "overlap" between queries, which helps ensure consistency of observed updates to items at page boundaries. The default is `1`.
 `pagingMethod` | Specifies the method from the `dgrid/util/misc` module to use for throttling the scroll handler; defaults to `"debounce"` to wait until scrolling stops, but can also be set to `"throttleDelayed"` to load even as scrolling continues.
 `pagingDelay` | Specifies the number of milliseconds to debounce or throttle scroll handler calls (and thus also potential store requests); default is `15`.
+`keepScrollPosition` | Whether to attempt preserving scroll position by default on all `refresh` operations (including sort); defaults to `false`.  This can also be set per-refresh by passing an object with a `keepScrollPosition` property to the `refresh` function.
 
 _Inherited from \_StoreMixin_
 
@@ -87,7 +88,7 @@ Property | Description
 
 Method | Description
 ------ | -----------
-`renderQuery(query)` | Renders the given query into the list.  Called automatically upon refresh.
+`refresh(options)` | Clears the grid and re-queries the store for data.  If `keepScrollPosition` is `true` on either the instance or the `options` passed to `refresh`, an attempt will be made to preserve the current scroll position.  OnDemandList returns a promise from `refresh`, which resolves when items in view finish rendering.  The promise resolves with an object containing the last `rows` rendered as well as the `results` they represent.
 
 _Inherited from \_StoreMixin_
 
@@ -102,6 +103,18 @@ Method | Description
 `revert()` | Clears the dirty data hash without updating the store, and refreshes the component.
 
 ## Events
+
+### dgrid-refresh-complete
+
+As of dgrid 0.3.5, OnDemandList emits a `dgrid-refresh-complete` event when
+results finish rendering as the result of a `refresh` call (also including the
+initial render). The event includes the following properties:
+
+* `grid`: The Grid (or List) instance responsible for firing the event
+* `results`: The QueryResults returned by the store query
+* `rows`: The rows rendered as a result of the store query
+
+### dgrid-error
 
 If something should go wrong within OnDemandList's logic, \_StoreMixin is
 equipped to emit a `dgrid-error` event, including the following properties:

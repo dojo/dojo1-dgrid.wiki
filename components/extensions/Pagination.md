@@ -45,13 +45,15 @@ Property | Description
 `firstLastArrows` | Whether to show arrows which jump to the first/last pages when clicked. Default: `false`
 `pagingLinks` | If a positive number is specified, renders a sequence of page numbers around the current page, and for the first and last pages.  The number specified indicates how many "neighbors" of the current page are rendered in *each* direction.  If `0` is specified, no page number sequence is rendered. Default: `2`
 `pagingTextBox` | Whether to show a textbox in place of the current page indicator, to allow immediately jumping to a specific page. Default: `false`
-`pageSizeOptions` | An optional array specifying choices to present for the `rowsPerPage` property in a drop-down. If unspecified or empty, no drop-down is displayed.
+`pageSizeOptions` | An optional array specifying choices to present for the `rowsPerPage` property in a drop-down. If unspecified or empty, no drop-down is displayed (the default behavior).
+`showLoadingMessage` | Boolean specifying whether to blank the content area and show the loading message while loading a new page; if `false`, the previous content will remain present until new content finishes loading.  Default is `true`.
 
 ### Method Summary
 
 Method | Description
 ------ | -----------
-`gotoPage` | Loads the indicated page.  **Note:** Page numbers start at 1.
+`gotoPage` | Loads the indicated page; returns a promise yielding an object containing the `rows` rendered as well as the `results` they represent.  **Note:** Page numbers start at 1.
+`refresh()` | Clears the grid and re-queries the store for the first page of data.  The Pagination extension returns a promise from `refresh`, which resolves when items in the first page finish rendering.  The promise resolves with an object containing the last `rows` rendered as well as the `results` they represent.
 
 ## Events
 

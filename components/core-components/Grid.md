@@ -21,7 +21,7 @@ require(["dgrid/Grid"], function(Grid){
 ## APIs
 
 In addition to the methods and properties inherited from [[List]], the Grid
-component also exposes the following.
+component also exposes the following methods.
 
 ### Method Summary
 
@@ -31,12 +31,30 @@ Method | Description
 `column(target)` | Returns the column definition object for the given column ID; typically analogous to `cell(...).column`.
 `left(cell[, steps])` | Given a cell object (or something that resolves to one via the `cell` method), returns a cell object representing the cell located `steps` cells to the left (where `steps` defaults to 1), wrapping to previous rows if necessary.
 `right(cell[, steps])` | Same as `left()`, but operating towards the right, wrapping to subsequent rows if necessary.
-`styleColumn(columnId, css)` | Programmatically adds styles to a column, by injecting a rule into a stylesheet in the document.  Returns a handle with a`remove` function, which can be called to later remove the added style rule.
+`styleColumn(columnId, css)` | Programmatically adds styles to a column by injecting a rule into a stylesheet in the document.  Returns a handle with a`remove` function, which can be called to later remove the added style rule.  Styles added via this method will be removed when the instance is destroyed if `cleanAddedRules` is set to `true`.
+`updateSortArrow(sort, updateSort)` | Updates the placement of the sort arrow indicator in the appropriate header cell.  Normally called automatically, but can be called manually in the case of custom sort logic where the `dgrid-sort` event is canceled.  `sort` is the new sort order to be reflected by the UI update; `updateSort` is an optional boolean (defaulting to `false`) which, if `true`, will update the internal `_sort` variable to keep it in sync.
 
 By default, the Grid renders a header, containing cells which display the label
 of each column. This can be disabled by setting `showHeader: false` in the
 arguments object to the Grid; it can also be changed later using
 `set("showHeader", ...)`.
+
+## Events
+
+The Grid component emits one custom event, `dgrid-sort`, when a header cell is
+clicked to initiate a sort.  This event includes the following properties:
+
+* `grid`: The Grid instance which fired the event
+* `parentType`: The original type of event responsible for firing this one
+  (`click` or `keydown` within a header cell)
+* `sort`: An array of objects with `attribute` and optionally `descending`
+  properties, representing the new sort order to be put into effect
+
+The `dgrid-sort` event bubbles and is cancelable; if canceled, the sort
+order will not be set.  This can be useful for instituting custom sort logic
+where setting the actual sort on an array or store is undesirable; in this
+case, `updateSortArrow` should be called manually if the header is to be
+updated.
 
 ## Specifying grid columns
 
@@ -121,25 +139,7 @@ var grid = new Grid({
 }, ...);
 ```
 
-### Column Definition Properties
-
-Each individual column definition object may have the following properties
-(all are optional):
-
-Property | Description
--------- | -------------
-`field` | The property from the object in the list to display in the body of the grid (unless otherwise overridden via the `get` function, explained below). In cases where `columns` is passed an object, the key of each property represents the field name, and thus this property is normally ommitted.
-`label` | The label to show in the header of the grid. Defaults to the value of `field`.
-`className` | A CSS class to assign to the cells in the column.  If unspecified, a default class name of the form `field-<field>` is used, where `<field>` is the value of the `field` property.
-`id` | The id of the column; normally this is determined automatically from the keys or indices in the `columns` object or array.
-`sortable` | Indicates whether or not the grid should allow sorting by values in this field, by clicking on the column's header cell. Defaults to `true`. Note that it is always possible to programmatically sort a Grid by a given field by calling `set("sort", property, descending)` regardless of`sortable` status or even visible presence in the Grid altogether.
-`get(item)` | An optional function that, given a data item, will return the value to render in the cell.
-`set(item)` | An optional function that, given a data item, will return the value to set for that column on that item. If no value is returned, the originally set value will be used.
-`formatter(value)` | An optional function that, given the value to be displayed, will return a string of HTML for rendering.
-`renderCell(object, value, node, options)` | An optional function that will be called to render the value into the target cell. `object` refers to the record from the grid’s store for the row, and `value` refers to the specific value for the current cell (which may have been modified by the column definition’s `get` function). `node` refers to the table cell that will be placed in the grid if nothing is returned by `renderCell`; if `renderCell` returns a node, that returned node will be placed in the grid instead. (Note: if `formatter` is specified, `renderCell` is ignored.)
-`renderHeaderCell(node)` | An optional function that will be called to render the column's header cell. Like `renderCell`, this may either operate on the node directly, or return a node to be placed within it.
-
-## Subrows
+### Subrows
 
 The Grid component also supports structures with multiple "subrows"; that is, it
 supports the idea of rendering multiple rows for each data item. Specification
@@ -166,3 +166,21 @@ require([
     }, "grid");
 });
 ```
+
+### Column Definition Properties
+
+In any of the above formats, each individual column definition object may have
+the following properties (all are optional):
+
+Property | Description
+-------- | -------------
+`field` | The property from the object in the list to display in the body of the grid (unless otherwise overridden via the `get` function, explained below). In cases where `columns` is passed an object, the key of each property represents the field name, and thus this property is normally ommitted.
+`label` | The label to show in the header of the grid. Defaults to the value of `field`.
+`className` | A CSS class to assign to the cells in the column.  If unspecified, a default class name of the form `field-<field>` is used, where `<field>` is the value of the `field` property.
+`id` | The id of the column; normally this is determined automatically from the keys or indices in the `columns` object or array.
+`sortable` | Indicates whether or not the grid should allow sorting by values in this field, by clicking on the column's header cell. Defaults to `true`. Note that it is always possible to programmatically sort a Grid by a given field by calling `set("sort", property, descending)` regardless of`sortable` status or even visible presence in the Grid altogether.
+`get(item)` | An optional function that, given a data item, will return the value to render in the cell.
+`set(item)` | An optional function that, given a modified data item, will return the value to set for the respective field on that item upon a call to `save()`. If no value is returned, the value as set in the passed item will be used.  (Modifying the passed item directly is thus also an option.)
+`formatter(value)` | An optional function that, given the value to be displayed, will return a string of HTML for rendering.
+`renderCell(object, value, node, options)` | An optional function that will be called to render the value into the target cell. `object` refers to the record from the grid’s store for the row, and `value` refers to the specific value for the current cell (which may have been modified by the column definition’s `get` function). `node` refers to the table cell that will be placed in the grid if nothing is returned by `renderCell`; if `renderCell` returns a node, that returned node will be placed in the grid instead. (Note: if `formatter` is specified, `renderCell` is ignored.)
+`renderHeaderCell(node)` | An optional function that will be called to render the column's header cell. Like `renderCell`, this may either operate on the node directly, or return a node to be placed within it.
