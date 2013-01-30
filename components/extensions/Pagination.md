@@ -7,17 +7,17 @@ switch between pages.
 
 ```js
 require([
-	"dojo/_base/declare", "dgrid/Grid", "dgrid/extensions/Pagination"
+    "dojo/_base/declare", "dgrid/Grid", "dgrid/extensions/Pagination"
 ], function(declare, Grid, Pagination){
-	var grid = new (declare([Grid, Pagination]))({
-		store: myStore,
-		columns: myColumns,
-		pagingLinks: 1,
-		pagingTextBox: true,
-		firstLastArrows: true,
-		pageSizeOptions: [10, 15, 25]
-	}, "grid");
-	// ...
+    var grid = new (declare([Grid, Pagination]))({
+        store: myStore,
+        columns: myColumns,
+        pagingLinks: 1,
+        pagingTextBox: true,
+        firstLastArrows: true,
+        pageSizeOptions: [10, 15, 25]
+    }, "grid");
+    // ...
 });
 ```
 

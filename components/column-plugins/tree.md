@@ -4,17 +4,17 @@ The tree plugin enables expansion of rows to display children.
 
 ```js
 require([
-	"dojo/_base/declare", "dgrid/OnDemandGrid", "dgrid/tree", "dgrid/Keyboard", "dgrid/Selection"
+    "dojo/_base/declare", "dgrid/OnDemandGrid", "dgrid/tree", "dgrid/Keyboard", "dgrid/Selection"
 ], function(declare, OnDemandGrid, tree, Keyboard, Selection){
-	var treeGrid = new (declare([OnDemandGrid, Keyboard, Selection]))({
-		store: myStore,
-		columns: [
-			tree({ label: "Name", field: "name" }),
-			{ label:"Type", field: "type", sortable: false},
-			{ label:"Population", field: "population" },
-			{ label:"Timezone", field: "timezone" }
-		]
-	}, "treeGrid");
+    var treeGrid = new (declare([OnDemandGrid, Keyboard, Selection]))({
+        store: myStore,
+        columns: [
+            tree({ label: "Name", field: "name" }),
+            { label:"Type", field: "type", sortable: false},
+            { label:"Population", field: "population" },
+            { label:"Timezone", field: "timezone" }
+        ]
+    }, "treeGrid");
 });
 ```
 

@@ -8,20 +8,20 @@ the store based on edits performed in the grid.
 
 ```js
 require([
-	"dojo/_base/declare", "dgrid/OnDemandGrid","dgrid/editor", "dgrid/Keyboard", "dgrid/Selection"
+    "dojo/_base/declare", "dgrid/OnDemandGrid","dgrid/editor", "dgrid/Keyboard", "dgrid/Selection"
 ], function(declare, OnDemandGrid, editor, Keyboard, Selection){
-	var editGrid = new (declare([OnDemandGrid, Keyboard, Selection]))({
-		store: myStore,
-		columns: [
-			editor({
+    var editGrid = new (declare([OnDemandGrid, Keyboard, Selection]))({
+        store: myStore,
+        columns: [
+            editor({
                 label: "Name",
                 field: "name",
                 editor: "text",
                 editOn: "dblclick"
             }),
-			// ...
-		]
-	}, "editGrid");
+            // ...
+        ]
+    }, "editGrid");
 });
 ```
 
@@ -48,9 +48,9 @@ in the column is double-clicked:
 ```js
 // long version, everything in column def object
 editor({
-	editor: "text",
-	editOn: "dblclick",
-	/* rest of column definition here... */
+    editor: "text",
+    editOn: "dblclick",
+    /* rest of column definition here... */
 })
 
 // shorthand version, editor and editOn as arguments
@@ -93,15 +93,15 @@ possible to do something like the following:
 
 ```js
 require(
-	["dgrid/OnDemandGrid", "dgrid/editor", "dojo/has" /*, ... */],
-	function(OnDemandGrid, editor, has /*, ... */){
-		var columns = [
-			/* ... more columns here ... */
-			editor({ name: "name", label: "Editable Name" }, "text",
-				has("touch") ? "click" : "dblclick")
-		];
-		/* ... create grid here ... */
-	}
+    ["dgrid/OnDemandGrid", "dgrid/editor", "dojo/has" /*, ... */],
+    function(OnDemandGrid, editor, has /*, ... */){
+        var columns = [
+            /* ... more columns here ... */
+            editor({ name: "name", label: "Editable Name" }, "text",
+                has("touch") ? "click" : "dblclick")
+        ];
+        /* ... create grid here ... */
+    }
 );
 ```
 

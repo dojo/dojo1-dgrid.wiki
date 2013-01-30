@@ -6,7 +6,7 @@ means for selecting and deselecting rows in a grid.
 
 ```js
 require([
-	"dojo/_base/declare", "dgrid/OnDemandGrid", "dgrid/Selection", "dgrid/selector"
+    "dojo/_base/declare", "dgrid/OnDemandGrid", "dgrid/Selection", "dgrid/selector"
 ], function(declare, OnDemandGrid, Selection, selector){
     var grid = new (declare([OnDemandGrid, Selection]))({
         store: myStore,
@@ -16,7 +16,7 @@ require([
             col2: "Column 2"
         }
     }, "grid");
-	// ...
+    // ...
 });
 ```
 

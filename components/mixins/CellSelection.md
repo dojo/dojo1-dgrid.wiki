@@ -5,7 +5,7 @@ to provide selection at the cell level instead.
 
 ```js
 require([
-	"dojo/_base/declare", "dgrid/OnDemandGrid", "dgrid/CellSelection"
+    "dojo/_base/declare", "dgrid/OnDemandGrid", "dgrid/CellSelection"
 ], function(declare, OnDemandGrid, CellSelection){
     var grid = declare([OnDemandGrid, CellSelection])({
         selectionMode: "single",

@@ -6,22 +6,22 @@ the GridFromHtml module.
 
 ```html
 <table id="htmlgrid">
-	<thead>
-		<tr>
+    <thead>
+        <tr>
             <th data-dgrid-column="{ field: 'id' }">ID</th>
-			<th data-dgrid-column="{ field: 'name', formatter: nameFormatter }">Name</th>
-		</tr>
-	</thead>
+            <th data-dgrid-column="{ field: 'name', formatter: nameFormatter }">Name</th>
+        </tr>
+    </thead>
 </table>
 
 <script>
-	require([
-		"dgrid/GridFromHtml"
+    require([
+        "dgrid/GridFromHtml"
         /* ... */
-	], function(GridFromHtml /* , ... */){
-		var grid = new GridFromHtml({}, "htmlgrid");
-		grid.renderArray(someData);
-	});
+    ], function(GridFromHtml /* , ... */){
+        var grid = new GridFromHtml({}, "htmlgrid");
+        grid.renderArray(someData);
+    });
 </script>
 ```
 

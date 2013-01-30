@@ -11,7 +11,7 @@ in pseudocode:
 
 ```js
 require([
-	"dojo/_base/declare", "dgrid/OnDemandGrid", "dgrid/ColumnSet"
+    "dojo/_base/declare", "dgrid/OnDemandGrid", "dgrid/ColumnSet"
 ], function(declare, OnDemandGrid, ColumnSet){
     var grid = new (declare([OnDemandGrid, ColumnSet]))({
         columnSets: [

@@ -7,7 +7,7 @@ nature of the `mouseover` and `mouseout` DOM events.
 
 ```js
 require(["dgrid/util/mouse"], function(mouseUtil){
-	// Assume we have a Grid instance in the variable `grid`...
+    // Assume we have a Grid instance in the variable `grid`...
     grid.on(mouseUtil.enterRow, function(event){
         var row = grid.row(event);
         // Do something with `row` here in reaction to when the mouse enters

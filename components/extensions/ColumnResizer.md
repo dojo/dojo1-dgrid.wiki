@@ -4,7 +4,7 @@ The ColumnResizer extension can be used to add column resizing functionality (ac
 
 ```js
 require([
-	"dojo/_base/declare", "dgrid/OnDemandGrid", "dgrid/extensions/ColumnResizer"
+    "dojo/_base/declare", "dgrid/OnDemandGrid", "dgrid/extensions/ColumnResizer"
 ], function(declare, OnDemandGrid, ColumnResizer){
     var grid = new (declare([OnDemandGrid, ColumnResizer]))({
         columns: {
@@ -15,8 +15,8 @@ require([
             col2: "Column 2",
             col3: "Column 3"
         }
-	}, "grid");
-	// ...
+    }, "grid");
+    // ...
 });
 ```
 

@@ -7,7 +7,7 @@ same subrow or columnset.
 
 ```js
 require([
-	"dojo/_base/declare", "dgrid/OnDemandGrid", "dgrid/extensions/ColumnReorder"
+    "dojo/_base/declare", "dgrid/OnDemandGrid", "dgrid/extensions/ColumnReorder"
 ], function(declare, OnDemandGrid, ColumnReorder, declare){
     var grid = new (declare([OnDemandGrid, ColumnReorder]))({
         columns: {
@@ -19,7 +19,7 @@ require([
             col3: "Column 3"
         }
     }, "grid");
-	// ...
+    // ...
 });
 ```
 

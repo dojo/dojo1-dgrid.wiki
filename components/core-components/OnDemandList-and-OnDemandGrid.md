@@ -23,13 +23,13 @@ This module is simply the composition of [[Grid]] and OnDemandList. For example:
 ```js
 define(["dgrid/OnDemandGrid"], function(Grid){
     grid = new Grid({
-		store: myStore, // a Dojo object store
-		columns: [
+        store: myStore, // a Dojo object store
+        columns: [
             {label: "Column 1", field: "col1", sortable: false},
             {label: "Column 2", field: "col2"},
             // ...
-		]
-	}, "grid");
+        ]
+    }, "grid");
     // ...
 });
 ```

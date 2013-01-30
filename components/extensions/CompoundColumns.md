@@ -6,7 +6,7 @@ grid.
 
 ```js
 require([
-	"dojo/_base/declare", "dgrid/OnDemandGrid", "dgrid/extensions/CompoundColumns"
+    "dojo/_base/declare", "dgrid/OnDemandGrid", "dgrid/extensions/CompoundColumns"
 ], function(declare, OnDemandGrid, CompoundColumns){
     var compoundGrid = new (declare([OnDemandGrid, CompoundColumns]))({
         columns:[
@@ -20,7 +20,7 @@ require([
             { field: "age", label: "Age" }
         ]
     }, "compoundGrid");
-	// ...
+    // ...
 });
 ```
 

@@ -9,9 +9,9 @@ individual columns, respectively.
 
 ```js
 require([
-	"dojo/_base/declare", "dgrid/OnDemandGrid", "dgrid/extensions/ColumnHider"
+    "dojo/_base/declare", "dgrid/OnDemandGrid", "dgrid/extensions/ColumnHider"
 ], function(declare, OnDemandGrid, ColumnHider){
-	var grid = new (declare([OnDemandGrid, ColumnHider]))({
+    var grid = new (declare([OnDemandGrid, ColumnHider]))({
         columns: {
             col1: {
                 label: "Column 1",
@@ -23,8 +23,8 @@ require([
             },
             col3: "Column 3"
         }
-	}, "grid");
-	// ...
+    }, "grid");
+    // ...
 });
 ```
 

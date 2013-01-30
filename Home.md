@@ -8,31 +8,31 @@ default functionality.
 ## Components
 
 * Core Components
-	* [[List]]
-	* [[Grid]]
-	* [[GridFromHtml]]
-	* [[OnDemandList and OnDemandGrid]]
+    * [[List]]
+    * [[Grid]]
+    * [[GridFromHtml]]
+    * [[OnDemandList and OnDemandGrid]]
 * Mixins
-	* [[ColumnSet]]
-	* [[Selection]]
-	* [[CellSelection]]
-	* [[Keyboard]]
+    * [[ColumnSet]]
+    * [[Selection]]
+    * [[CellSelection]]
+    * [[Keyboard]]
 * Column Plugins
-	* [[editor]]
-	* [[tree]]
-	* [[selector]]
+    * [[editor]]
+    * [[tree]]
+    * [[selector]]
 * Extensions
-	* [[ColumnReorder]]
-	* [[ColumnResizer]]
-	* [[ColumnHider]]
-	* [[CompoundColumns]]
-	* [[Pagination]]
-	* [[DijitRegistry]]
-	* [[DnD]]
+    * [[ColumnReorder]]
+    * [[ColumnResizer]]
+    * [[ColumnHider]]
+    * [[CompoundColumns]]
+    * [[Pagination]]
+    * [[DijitRegistry]]
+    * [[DnD]]
 * Utilities
-	* [[mouse]]
-	* [[touch]]
-	* [[misc]]
+    * [[mouse]]
+    * [[touch]]
+    * [[misc]]
 
 ## Usage
 
