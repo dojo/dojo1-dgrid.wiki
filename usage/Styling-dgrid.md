@@ -27,8 +27,9 @@ For example, you could define a grid and CSS for it like so:
             columns: {
                 age: "Age",
                 first: "First Name",
-                ...
-            }}, ...);
+                // ...
+            }
+        }, "grid");
         grid.renderArray(someData);
     });
 </script>

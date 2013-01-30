@@ -73,7 +73,7 @@ This can be seen in practice in some of the test pages, such as
 `GridFromHtml.html` and `dijit_layout.html`.
 
 This applies to Dojo 1.7 only; in Dojo 1.8 this becomes easier thanks to
-`data-dojo-type` supporting module IDs (see [Dojo ticket
-#13778](http://bugs.dojotoolkit.org/ticket/13778)). Additionally,
+`data-dojo-type` supporting module IDs (see
+[Dojo ticket #13778](http://bugs.dojotoolkit.org/ticket/13778)). Additionally,
 `data-dojo-mixins` can be used to declaratively compose dgrid instances
 including mixins.

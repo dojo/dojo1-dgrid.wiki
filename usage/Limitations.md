@@ -21,26 +21,26 @@ is *not* supported, and will not function properly. Always create a fresh `colum
 object for every grid you instantiate.  This includes performing unique invocations
 of column plugin functions for each grid.
 
-If multiple grids in a single page are likely to use the same column layout,
+If multiple grids in a single page are likely to use the same column structure,
 in order to avoid code repetition, you can create a function which returns
-the layout, but creates it every time it is called.  For example:
+the structure, but creates it every time it is called.  For example:
 
 ```js
 function getColumns(){
     return {
         col1: editor({ label: "Column 1" }, "text", "dblclick"),
         col2: { label: "Column 2", sortable: false },
-        ...
+        // ...
     };
 }
 
 var grid = new Grid({
     columns: getColumns(),
-    ...
+    // ...
 }, "grid");
 var secondGrid = new Grid({
     columns: getColumns(),
-    ...
+    // ...
 }, "secondGrid");
 ```
 

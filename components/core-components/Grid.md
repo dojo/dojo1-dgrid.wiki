@@ -29,7 +29,7 @@ Method | Description
 ------ | -------------
 `cell(target[, columnId])` | Analogous to the `row` method, but at the `cell` level instead.  The `cell` method can look up based on an event or DOM element, or alternatively, a data item (or ID thereof) and the ID of a column. Returns an object containing the following properties: `row` - a Row object (as would be obtained from the `row` method) for the row the cell is within, `column` - the column definition object for the column the cell is within, `element`- the cell's DOM element.
 `column(target)` | Returns the column definition object for the given column ID; typically analogous to `cell(...).column`.
-`left(cell[, steps])` | Given a cell object (or something that resolves to one via the `cell` method), returns a cell object representing the cell located `steps` cells to the left (where `steps` defaults to 1), wrapping to previous rows if necessary.
+`left(cell[, steps])` | Given a cell object (or something that resolves to one via the `cell` method), returns a cell object representing the cell located `steps` cells to the left (where `steps` defaults to `1`), wrapping to previous rows if necessary.
 `right(cell[, steps])` | Same as `left()`, but operating towards the right, wrapping to subsequent rows if necessary.
 `styleColumn(columnId, css)` | Programmatically adds styles to a column by injecting a rule into a stylesheet in the document.  Returns a handle with a`remove` function, which can be called to later remove the added style rule.  Styles added via this method will be removed when the instance is destroyed if `cleanAddedRules` is set to `true`.
 `updateSortArrow(sort, updateSort)` | Updates the placement of the sort arrow indicator in the appropriate header cell.  Normally called automatically, but can be called manually in the case of custom sort logic where the `dgrid-sort` event is canceled.  `sort` is the new sort order to be reflected by the UI update; `updateSort` is an optional boolean (defaulting to `false`) which, if `true`, will update the internal `_sort` variable to keep it in sync.
@@ -56,7 +56,7 @@ where setting the actual sort on an array or store is undesirable; in this
 case, `updateSortArrow` should be called manually if the header is to be
 updated.
 
-## Specifying grid columns
+## Specifying Grid Columns
 
 In the simplest cases, the columns of the grid are defined via the `columns`
 property. This property can be a hash (object) or array, containing column
@@ -93,7 +93,7 @@ require(["dgrid/Grid"], function(Grid){
     };
     var grid = new Grid({ columns: columns }, "grid"); // attach to a DOM id
     grid.renderArray(arrayOfData); // render some data
-    ...
+    // ...
 });
 ```
 
@@ -133,10 +133,10 @@ var grid = new Grid({
     columns: {
         first: "First Name",
         last: "Last Name",
-        ...
+        // ...
     },
-    ...
-}, ...);
+    // ...
+}, "grid");
 ```
 
 ### Subrows
@@ -167,7 +167,7 @@ require([
 });
 ```
 
-### Column Definition Properties
+## Column Definition Properties
 
 In any of the above formats, each individual column definition object may have
 the following properties (all are optional):
