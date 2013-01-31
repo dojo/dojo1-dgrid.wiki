@@ -96,7 +96,6 @@ Method | Description
 ------ | -----------
 `set("query", query[, queryOptions])` | Specifies a new `query` object (and optionally, also `queryOptions`) to be used by the list when issuing queries to the store.
 `set("store", store[, query[, queryOptions]])` | Specifies a new store (and optionally, also `query` and `queryOptions`) for the list to reference.
-`refresh()`| Clears the component and re-requests the initial page of data.
 `set("sort", property, descending)` | \_StoreMixin's version of this defers sorting to the store.
 `updateDirty(id, field, value)` | Updates an entry in the component's dirty data hash, to be persisted to the store on the next call to `save()`.
 `save()` | Instructs the list to relay any dirty data back to the store. Returns a promise which resolves when all necessary put operations have completed successfully (even if the store operates synchronously).
