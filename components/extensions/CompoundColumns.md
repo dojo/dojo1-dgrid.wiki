@@ -24,6 +24,10 @@ require([
 });
 ```
 
+**Note:** Due to the unique `columns` format understood by the CompoundColumns
+extension, it is not currently compatible with various other extensions which
+are not aware of the hierarchical `children` property.
+
 For an example of the CompoundColumns extension in use, see
 `dgrid/test/extensions/CompoundColumns.html`.
 
