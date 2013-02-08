@@ -21,7 +21,7 @@ require([
         
         // Iterate through all currently-selected items
         for(var id in grid.selection){
-            if (grid.selection[id]) {
+            if(grid.selection[id]){
                 // ...
             }
         }
@@ -42,7 +42,7 @@ The Selection mixin supports the following additional instance properties and me
 
 Property | Description
 -------- | -----------
-`selection` | The object containing the IDs of the selected objects. The property names correspond to object ids and values are true or false depending on whether an item is selected.
+`selection` | The object containing the IDs of the selected objects. The property names correspond to object IDs, and values are `true` or `false` depending on whether an item is selected.
 `selectionMode` | String indicating the mode of selection. The following values are acceptable:  `extended` (default setting; follows common ctrl and shift key practices for selection), `single` (only allows one row to be selected at a time), `multiple`- (similar to `extended`, but normal clicks add selection without removing previous selections), `none` (nothing can be selected by user interaction; only programmatic selection or selection via selectors is allowed).
 `allowTextSelection` | Optional boolean indicating whether normal text selection within grid cells should be prevented.  By default, text selection is prevented unless `selectionMode` is set to `none`; setting this property to `true` or `false` will enable or disable text selection regardless of `selectionMode`.
 `deselectOnRefresh`| Determines whether calls to `refresh` (including sorts) also clear the current selection; `true` by default.
