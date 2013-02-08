@@ -57,9 +57,12 @@ Method | Description
 
 ## Events
 
-Like OnDemandList, the Pagination extension will emit a `dgrid-error` event for
-any error which occurs while attempting to query the store in response to user
-interaction.
+Like [[OnDemandList and OnDemandGrid]], the Pagination extension will emit the following events:
+
+* `dgrid-refresh-complete` when results finish rendering as the result of a
+  `refresh` call (also including the initial render)
+* `dgrid-error` when an error occurs while attempting to query the store in
+  response to user interaction
 
 ## Internationalization
 

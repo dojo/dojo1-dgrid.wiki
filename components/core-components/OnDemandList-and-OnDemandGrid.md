@@ -111,7 +111,6 @@ initial render). The event includes the following properties:
 
 * `grid`: The Grid (or List) instance responsible for firing the event
 * `results`: The QueryResults returned by the store query
-* `rows`: The rows rendered as a result of the store query
 
 ### dgrid-error
 
