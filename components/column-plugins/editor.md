@@ -37,6 +37,7 @@ Property | Description
 `editor` | The type of component to use for editors in this column; either a string specifying a type of standard HTML input to create, or a Dijit widget constructor to instantiate.
 `editOn` | A string containing the event (or multiple events, comma-separated) upon which the editor should activate.  If unspecified, editors are always displayed in this column's cells.
 `editorArgs` | An object containing input attributes or widget arguments.  For HTML inputs, the object will have its key/value pairs applied as node attributes via `put-selector`; for widgets, the object will be passed to the widget constructor.
+`canEdit(object, value)` | A function returning a boolean value indicating whether or not the cell for this column should be editable in a particular row.  Receives the item for the current row, and the value to be rendered (i.e. the return from the column's `get` function if any, or the value of the `field` specified in the column).
 `autoSave` |If `true`, the grid's `save` method will be called as soon as a change is detected in an editor in this column.  Defaults to `false`. **Note:** if an error is encountered as a result of a store operation triggered by `autoSave`, a `dgrid-error` event will be emitted.
 `dismissOnEnter` | By default, pressing enter will store the current value in the grid's dirty data hash.  This can be undesirable particularly for textarea editors; setting this property to `false` will disable the behavior.
 
@@ -68,9 +69,9 @@ Method | Description
 
 ## Events
 
-The editor plugin emits one custom event, `dgrid-datachange`, generally whenever
-an editor field loses focus after its value is changed. This event includes the
-following properties:
+The editor plugin emits a `dgrid-datachange` event whenever an editor field
+loses focus after its value is changed. This event includes the following
+properties:
 
 * `grid`: The Grid instance in which the edit occurred
 * `cell`: The `cell` object to which the edit applied, as reported by the
@@ -80,6 +81,12 @@ following properties:
 
 This event bubbles and is cancelable; if the event is canceled, the modification
 will be reverted.
+
+Editors with `editOn` set also emit `dgrid-editor-show` and `dgrid-editor-hide`
+events when the editor is shown and hidden, respectively. These events also
+include `grid` and `cell` properties and bubble; however, they are not
+cancelable. If an editor should not be shown under specific circumstances,
+include a `canEdit` function in the column definition.
 
 ## Recommendations for the editOn property
 
