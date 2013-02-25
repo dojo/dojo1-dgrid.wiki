@@ -27,16 +27,19 @@ The Keyboard mixin supports the following additional instance properties and met
 ### Property Summary
 
 Property | Description
------------ | -----------
+-------- | -----------
 `cellNavigation` | Boolean indicating whether keyboard navigation should occur at the row or cell level.  Defaults to `true` (cell-level) for grids, `false` (row-level) for lists.
 `pageSkip` | Number indicating how many rows to navigate when page up or page down is pressed.  Defaults to `10`.
+`keyMap` | Object hash mapping key codes to callbacks to be executed when the respective keys are pressed within the body of the grid.  This is typically augmented by calling `addKeyHandler`, but it can also be completely overridden by passing an object hash to the constructor (or otherwise creating one before `Keyboard#postMixInProperties` executes).  The default `keyMap` is exposed via `Keyboard.defaultKeyMap`.
+`headerKeyMap` | Object hash mapping key codes to callbacks to be executed when the respective keys are pressed within the header of the grid.  This is typically augmented by calling `addKeyHandler`, but it can also be completely overridden by passing an object hash to the constructor (or otherwise creating one before `Keyboard#postMixInProperties` executes).  The default `headerKeyMap` is exposed via `Keyboard.defaultHeaderKeyMap`.
 
 ### Method Summary
 
 Method | Description
------------ | -----------
-`focus([target])`| Focuses the given target cell or row (depending on the value of `cellNavigation`), or on the last focused target if none is provided.
-`focusHeader([cell])`| Focuses the header row.  If `cellNavigation` is true, will focus on the given cell, or the last header cell that was focused if none is provided.
+------ | -----------
+`addKeyHandler(key, callback, isHeader)` | Registers the given callback to be executed when the indicated key code is pressed.  By default the handler is registered for keypresses within the body of the grid; if `isHeader` is true, it is registered for header keypresses instead.
+`focus([target])` | Focuses the given target cell or row (depending on the value of `cellNavigation`), or on the last focused target if none is provided.
+`focusHeader([cell])` | Focuses the header row.  If `cellNavigation` is true, will focus on the given cell, or the last header cell that was focused if none is provided.
 
 **Note:** The `focus` method can be passed any type of argument acceptable to
 List's `row` method or Grid's `cell` method (depending on the value of
