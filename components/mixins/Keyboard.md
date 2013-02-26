@@ -54,3 +54,61 @@ include the following properties:
 * `grid`: The instance in which the event occurred
 * `row` or `cell` (depending on value of `cellNavigation` instance property): A row or cell object representing the target of the event
 * `parentType`: If the event was triggered by user interaction, this property indicates what type of event originally triggered the event
+
+## Customizing Mappings
+
+As of dgrid 0.3.6, the Keyboard mixin provides two ways to customize handling of keys pressed within the body or header of a grid.
+
+### Adding Mappings
+
+In many cases it may be desirable to map keys in addition to the defaults.  This can easily be accomplished by calling the `addKeyHandler` method with a key code and a callback to register.  This method may be called multiple times for the same key code; Keyboard uses `dojo/aspect` to apply new callbacks in sequence if there is an existing callback registered.  For example, to hook up an action to the enter key:
+
+```js
+// Using direct code here; could also use keys.ENTER from dojo/keys
+grid.addKeyHandler(13, function(event) {
+    // Do something in response to a keydown event for Enter
+});
+```
+
+Note that the Keyboard mixin does not automatically call `preventDefault` or `stopPropagation`; it is up to the discretion of the developer as to whether the event should be canceled or allowed to bubble.  However, the default key map does include handlers to call `preventDefault` for events on the spacebar, since various dgrid components make use of the spacebar and some browsers would scroll the viewport if this were not canceled.
+
+### Overriding Defaults
+
+In cases where the provided default key mappings are undesirable, they can be overridden by passing `keyMap` and `headerKeyMap` object hashes to the constructor.
+
+For reference, the default key mappings are available via `Keyboard.defaultKeyMap` and `Keyboard.defaultHeaderKeyMap`.  Note, however, that modifying these directly would affect every grid instance created thereafter using the Keyboard mixin.  Instead, if some of the defaults are still desired, use `lang.clone` or `lang.mixin` from `dojo/_base/lang` to mix it in and then overwrite some values.  For example:
+
+```js
+function doSomethingOnPageUp(event) {
+    // Do something in response to a keydown event for Page Up
+}
+function doSomethingOnPageDown(event) {
+    // Do something in response to a keydown event for Page Down
+}
+
+var grid = new (declare([Grid, Keyboard]))({
+    // Override page up and page down, but keep the rest of the defaults.
+    // Don't forget the first empty object parameter - this prevents from
+    // accidentally mixing into defaultKeyMap instead!
+    keyMap: lang.mixin({}, Keyboard.defaultKeyMap, {
+        33: doSomethingOnPageUp,
+        34: doSomethingOnPageDown
+    }),
+    // other properties here...
+});
+```
+
+### Default Mappings
+
+The following table outlines the default key mappings, including the functions that provide their behavior, which can be reused if desired.  These functions are executed in instance context, and are passed the keydown event received by the delegated event handler responsible for dispatching to all mapped callbacks.
+
+Key | Action | Function
+--- | ------ | --------
+Up | Move focus up by one row or cell (grid body only). | `Keyboard.moveFocusUp`
+Down | Move focus down by one row or cell (grid body only). | `Keyboard.moveFocusDown`
+Left | Move focus left by one cell (only when `cellNavigation` is `true`). | `Keyboard.moveFocusLeft`
+Right | Move focus right by one cell (only when `cellNavigation` is `true`). | `Keyboard.moveFocusRight`
+Page up | Move focus up by the number of rows indicated by the `pageSkip` instance property (grid body only). | `Keyboard.moveFocusPageUp`
+Page down | Move focus up by the number of rows indicated by the `pageSkip` instance property (grid body only). | `Keyboard.moveFocusPageDown`
+Home | In the header, move focus to the first cell (only when `cellNavigation` is `true`); in the body, move focus to the first row in the list or grid. | `Keyboard.moveFocusHome`
+End | In the header, move focus to the last cell (only when `cellNavigation` is `true`); in the body, move focus to the last row in the list or grid. | `Keyboard.moveFocusEnd`
