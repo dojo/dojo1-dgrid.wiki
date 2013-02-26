@@ -24,9 +24,7 @@ require([
 
 A selector column can be used to allow selection even in a grid where
 `selectionMode` is set to `none`, in which case the controls in the selector
-column will be the only means by which a user may select or deselect rows. Also
-note that selector inputs will be disabled for rows for which `allowSelect`
-returns `false`.
+column will be the only means by which a user may select or deselect rows.
 
 ## Additional Column Definition Properties
 
@@ -34,6 +32,7 @@ The selector plugin supports the following additional column definition properti
 
 Property | Description
 -------- | -----------
+`disabled(item)` | A function which, provided the item for a particular row, should return `true` if the selector control should be disabled for that row.  Returning `true` will also prevent the row in question from being directly selected via the [[Selection]] mixin.
 `selectorType` | Specifies the type of selector component to use.  Defaults to `"checkbox"`, but `"radio"` may also be specified, as a more appropriate choice for grids in single-selection mode.
 
 Alternatively, `selectorType` may be specified as the second argument to the
