@@ -31,6 +31,12 @@ Property | Description
 `adjustLastColumn` | If `true` (the default), adjusts the last column's width to "auto" at times where the browser would otherwise stretch all columns to span the grid.
 `minWidth` | Minimum width of each column in the grid, in px; default is `40`.
 
+### Method Summary
+
+Method | Description
+------ | -----------
+`resizeColumnWidth(columnId, width)` | Resizes the width of the column with id `columnId` to be `width` pixels wide.
+
 ## Additional Column Definition Properties
 
 The ColumnResizer extension supports the following additional column definition properties.
