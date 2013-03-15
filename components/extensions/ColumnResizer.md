@@ -44,7 +44,7 @@ The ColumnResizer extension supports the following additional column definition 
 Property | Description
 -------- | -----------
 `resizable` | If `false`, prevents the given column from being resized; default is `true`.
-`width` | Specifies an initial width for the column.  This is offered as a convenience for dynamically restoring persisted column widths; in most cases, column styling should still be done separately via CSS.
+`width` | Optional number specifying an initial width (in pixels) for the column.  This is offered as a convenience for dynamically restoring persisted column widths; in most cases, column styling should still be done separately via CSS.
 
 ## Events
 
