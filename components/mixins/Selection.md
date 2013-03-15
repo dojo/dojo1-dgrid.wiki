@@ -101,8 +101,8 @@ Mode | Description
 
 As of dgrid 0.3.7, adding support for a custom selection mode is as simple as
 adding a single method.  For example, to add support for a custom mode named
-`mymode`, implement a method named `_handleSelectMymode` (note the capital M).
-This method receives 2 arguments: the event object, and the target that is being
-selected (a dgrid row or cell element, depending on whether Selection or
-[[CellSelection]] is being used).  The method should call `this.select` as
-appropriate based on the details of the event.
+`mymode`, implement a method named `_mymodeSelectionHandler`.  This method
+receives 2 arguments: the event object, and the target that is being selected (a
+dgrid row or cell element, depending on whether Selection or [[CellSelection]]
+is being used).  The method should call `this.select` as appropriate based on
+the details of the event.
