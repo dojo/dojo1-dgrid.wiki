@@ -32,6 +32,9 @@ calls to properly respond to DnD operations. Additionally, if the store supports
 a `copy` method, it will be called for DnD copy operations within the same
 list/grid (since a `put` would normally relocate the item).
 
+Note that the DnD extension inherits the [[Selection]] mixin, which allows it to
+behave more resiliently when dragging items.
+
 ## API
 
 The DnD extension supports the following additional instance properties.
