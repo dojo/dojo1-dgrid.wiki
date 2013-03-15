@@ -109,9 +109,7 @@ Otherwise, text selection operates as normal.
 
 ### formatterScope
 
-dgrid does not directly support this.  If you need to set the context that a
-formatter function runs in, hitch it explicitly before assigning it to the
-column definition object.
+dgrid supports this option as of version 0.3.7.
 
 ### updateDelay
 
