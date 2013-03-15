@@ -43,7 +43,7 @@ The Selection mixin supports the following additional instance properties and me
 Property | Description
 -------- | -----------
 `selection` | The object containing the IDs of the selected objects. The property names correspond to object IDs, and values are `true` or `false` depending on whether an item is selected.
-`selectionMode` | String indicating the mode of selection. The following values are acceptable:  `extended` (default setting; follows common ctrl and shift key practices for selection), `single` (only allows one row to be selected at a time), `multiple`- (similar to `extended`, but normal clicks add selection without removing previous selections), `none` (nothing can be selected by user interaction; only programmatic selection or selection via selectors is allowed).
+`selectionMode` | String indicating how selection should behave in response to direct user interaction. See Selection Modes below for supported values.
 `allowTextSelection` | Optional boolean indicating whether normal text selection within grid cells should be prevented.  By default, text selection is prevented unless `selectionMode` is set to `none`; setting this property to `true` or `false` will enable or disable text selection regardless of `selectionMode`.
 `deselectOnRefresh`| Determines whether calls to `refresh` (including sorts) also clear the current selection; `true` by default.
 `allowSelectAll`| Determines whether the "select-all" action should be permitted via a checkbox selector column or the Ctrl/Cmd+A keyboard shortcut; defaults to `false`.
@@ -63,6 +63,7 @@ Method | Description
 type of argument acceptable to List's `row` method; see the [[List]] APIs for
 more information.
 
+
 ## Events
 
 As indicated above, the Selection mixin will emit two custom events:
@@ -80,3 +81,28 @@ Both of these events expose the following properties (note that `rows` is
 * `grid`: The Grid (or List) instance in which the event occurred
 * `rows`: Array containing any rows affected by the event
 * `parentType`: If the event was triggered by user interaction, this property indicates what type of event originally triggered the event
+
+
+## Selection Modes
+
+The Selection mixin, as well as the [[CellSelection]] mixin which extends from
+it, are capable of running in one of several different selection modes, as
+specified by the `selectionMode` property:
+
+Mode | Description
+---- | -----------
+`extended` | The default mode; allows multiple selection via keyboard modifiers (Shift to select ranges, Ctrl/Cmd to select/deselect multiple separate rows).  Clicks or keypresses without holding Shift or Ctrl/Cmd will select only the current target.
+`multiple` | Like `extended`, except that clicks or keypresses without holding Shift or Ctrl/Cmd will add to the existing selection.
+`single` | Allows only one row to be selected at a time.
+`toggle` | (New in 0.3.7) Toggles the selected state of the row being acted upon; useful for touch input.
+`none` | Does not allow direct selection of rows via keyboard or mouse events, but still allows selection via direct API calls, or via a [[selector]] column.
+
+### Implementing a Custom Selection Mode
+
+As of dgrid 0.3.7, adding support for a custom selection mode is as simple as
+adding a single method.  For example, to add support for a custom mode named
+`mymode`, implement a method named `_handleSelectMymode` (note the capital M).
+This method receives 2 arguments: the event object, and the target that is being
+selected (a dgrid row or cell element, depending on whether Selection or
+[[CellSelection]] is being used).  The method should call `this.select` as
+appropriate based on the details of the event.
