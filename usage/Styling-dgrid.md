@@ -78,4 +78,4 @@ The following generic class names are also available for generic skinning
 * `ui-widget-header`: Applied to the element that contains the header rendering
 * `ui-state-default`: Applied to each row element
 * `ui-state-active`: Applied to selected rows or cells
-* `ui-state-highlight`: Applied to a row for a short time when the contents are change (or it is newly created)
+* `ui-state-highlight`: Applied to a row for a short time when the contents are changed (or it is newly created)
