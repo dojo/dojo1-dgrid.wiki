@@ -44,9 +44,12 @@ var secondGrid = new Grid({
 }, "secondGrid");
 ```
 
-## Column Definitions: formatter and renderCell
+## Column Definitions: Coexistence of formatter and renderCell
 
-Currently, if both `formatter` and `renderCell` are defined on a column definition
-object, `formatter` takes precedence entirely.  This particularly gets in
-the way of column plugins, for which `renderCell` tends to play a pivotal role.
-This issue will be investigated further.
+The default `renderCell` logic, as well as the logic within the `editor` and
+`tree` column plugins, is specifically written in such a way as to honor any
+`formatter` that is defined on the column definition.
+
+If a custom `renderCell` function is specified, however, it will override the
+default logic which is responsible for honoring `formatter`, and thus the custom
+`renderCell` logic will take precedence.
