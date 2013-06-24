@@ -64,11 +64,11 @@ Examples of both of these solutions can be found in
 
 ## Styling DnD Avatars
 
-Styling can be accomplished the same as for any element that uses [`dojo/dnd`](http://dojotoolkit.org/reference-guide/dojo/dnd.html):
+Styling can be accomplished the same as for any element that uses `dojo/dnd`.
+See the [CSS classes section](http://dojotoolkit.org/reference-guide/dojo/dnd.html#id10)
+of the `dojo/dnd` Reference Guide page for details.
 
-http://dojotoolkit.org/reference-guide/dojo/dnd.html#id10
-
-The main classes of interest:
+The following are generally the primary classes of interest:
 
 * `dojoDndAvatar`: the top-level node of the avatar; useful for setting dimensions
 * `dojoDndAvatarItem`: the content node of the avatar; useful for setting font properties
