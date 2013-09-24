@@ -55,3 +55,18 @@ grid.on(".dgrid-header .dgrid-cell:click", function(evt){
     // cell.row == the same object obtained from grid.row(evt)
 });
 ```
+
+## Custom events emitted by dgrid
+
+Event name|Description
+-----|-----
+`dgrid-refresh-complete`|Emitted after grid has rendered (and after calling `grid.refresh`)
+`dgrid-error`|Emitted by various modules when an error occurs
+`dgrid-cellfocusin`<br>`dgrid-cellfocusout`|Emitted by the [`Keyboard`](Keyboard#events) mixin when keyboard navigation occurs
+`dgrid-sort`|Emitted when a column is sorted
+`dgrid-columnresize`|Emitted by the [`ColumnResizer`](ColumnResizer#events) module
+`dgrid-columnreorder`|Emitted by the [`ColumnReorder`](ColumnReorder#events) module
+`dgrid-columnstatechange`|Emitted by the [`ColumnHider`](ColumnHider#events) module
+`dgrid-datachange`|Emitted by the [`editor`](editor#events) module when an editor field loses focus after being changed
+`dgrid-editor-show`|Emitted by the [`editor`](editor#events) module before placing a shared editor
+`dgrid-editor-hide`|Emitted by the [`editor`](editor#events) module before removing an `editOn` editor
