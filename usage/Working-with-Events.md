@@ -70,3 +70,5 @@ Event name|Emitted by
 `dgrid-datachange`|[`editor`](editor#events) module when an editor field loses focus after being changed
 `dgrid-editor-show`|[`editor`](editor#events) module before placing a shared editor
 `dgrid-editor-hide`|[`editor`](editor#events) module before removing an `editOn` editor
+`dgrid-select`|[`Selection`](Selection#events) module when one or more rows are selected
+`dgrid-deselect`|[`Selection`](Selection#events) module when one or more rows are deselected
