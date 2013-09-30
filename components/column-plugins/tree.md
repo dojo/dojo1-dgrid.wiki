@@ -18,17 +18,40 @@ require([
 });
 ```
 
-## Usage
+## Store Considerations
 
-The tree plugin expects to operate on a store-backed grid such as an
-[[OnDemandGrid|OnDemandList and OnDemandGrid]], whose store is expected to
-provide a `getChildren(object, options)` method to return the children for each
-object. Note that for best results, `getChildren` should return results with an
-`observe` function as well (like `query`), so that changes to children can also
-be reflected as they occur.
+The tree plugin expects to operate on a store-backed grid, such as an
+[[OnDemandGrid|OnDemandList and OnDemandGrid]] or a grid with the [[Pagination]]
+extension mixed in.
+
+The store connected to the grid is expected to provide a `getChildren(object, options)`
+method to return the children for a given item. Note that for best results,
+`getChildren` should return results with an `observe` function as well
+(like `query`), so that changes to children can also be reflected as they occur.
+
+When calling `getChildren`, dgrid will include an `originalQuery` property in
+the `options` argument, containing the value from the grid's `query` property.
+This allows `getChildren` implementations to perform the same filtering on
+child levels if desired.
+
+The following is a simple example of what a `getChildren` implementation could
+look like in an extension to `dojo/store/Memory`, where hierarchy is indicated
+by a `parent` property on child items:
+
+```js
+getChildren: function(parent, options){
+    // Support persisting the original query via options.originalQuery
+    // so that child levels will filter the same way as the root level
+    return this.query(
+        lang.mixin({}, options && options.originalQuery || null,
+            { parent: parent.id }),
+        options);
+}
+```
 
 The store may also (optionally) provide a `mayHaveChildren(object)` method which
-returns a boolean indicating whether or not the row can be expanded.
+returns a boolean indicating whether or not the row can be expanded. If this
+is not provided, all items will be rendered with expand icons.
 
 ## Additional Column Definition Properties
 
