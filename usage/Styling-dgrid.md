@@ -1,5 +1,3 @@
-# Styling dgrid
-
 dgrid components are designed to be highly CSS-driven for optimal performance and
 organization, so visual styling should be controlled through CSS.
 

@@ -1,5 +1,3 @@
-# selector
-
 Used in conjunction with the [[Selection]] mixin, the selector plugin dedicates
 a column to the purpose of rendering a selector component, providing alternate
 means for selecting and deselecting rows in a grid.

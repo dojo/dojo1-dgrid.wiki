@@ -1,5 +1,3 @@
-# Pagination
-
 In contrast to the [[OnDemandList and OnDemandGrid]] modules, the Pagination
 extension implements classic discrete paging controls. It displays a certain
 number of results at a given time, and provides a footer area with controls to

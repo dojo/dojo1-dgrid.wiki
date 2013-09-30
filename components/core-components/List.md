@@ -1,5 +1,3 @@
-# List
-
 This provides the basic facilities for taking an array of objects and rendering
 them as rows of HTML in a scrollable area. This will automatically include touch
 scrolling capabilities (via the `TouchScroll` module) on mobile devices.

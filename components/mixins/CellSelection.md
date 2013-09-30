@@ -1,5 +1,3 @@
-# CellSelection
-
 The CellSelection mixin extends upon the functionality of the [[Selection]] mixin
 to provide selection at the cell level instead.
 

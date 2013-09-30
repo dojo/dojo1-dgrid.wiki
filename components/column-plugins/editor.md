@@ -1,5 +1,3 @@
-# editor
-
 The editor plugin provides the ability to render editor controls within cells
 for a column. When used in conjunction with a store-backed grid such as an
 [[OnDemandGrid|OnDemandList and OnDemandGrid]], edited fields are directly

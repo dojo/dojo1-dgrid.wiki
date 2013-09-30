@@ -1,5 +1,3 @@
-# GridFromHtml
-
 Some developers prefer specifying column layouts in an actual table structure
 because it is more convenient or semantically clearer. dgrid supports this via
 the GridFromHtml module. 

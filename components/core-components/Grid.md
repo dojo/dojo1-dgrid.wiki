@@ -1,5 +1,3 @@
-# Grid
-
 Grid extends List to provide tabular display of data items, with different
 fields arranged into columns.
 

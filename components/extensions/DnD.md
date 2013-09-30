@@ -1,5 +1,3 @@
-# DnD
-
 The DnD extension can be used to add row drag'n'drop functionality.
 
 ```js

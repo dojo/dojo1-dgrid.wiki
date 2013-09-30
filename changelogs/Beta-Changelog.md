@@ -1,5 +1,3 @@
-# Beta Changelog
-
 This document explains significant changes to dgrid between the alpha (0.2.0)
 and initial beta (0.3.0) release.
 

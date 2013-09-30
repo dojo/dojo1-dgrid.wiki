@@ -1,5 +1,3 @@
-# CompoundColumns
- 
 The CompoundColumns extension adds the ability to define a column structure
 which includes additional spanning header cells above the actual columns in the
 grid.
