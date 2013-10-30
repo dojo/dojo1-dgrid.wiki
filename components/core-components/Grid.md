@@ -65,8 +65,8 @@ updated.
 In the simplest cases, the columns of the grid are defined via the `columns`
 property. This property can be a hash (object) or array, containing column
 definition objects. When `columns` is an object, each property's key represents
-the id and field of the column, and each value is the column definition object.
-When `columns` is an array, the numeric indices become the column IDs; fields
+the `id` and `field` of the column, and each value is the column definition object.
+When `columns` is an array, the numeric indices become the column IDs; `field`
 must be specified within each definition.
 
 Generally, using object notation is slightly more concise and convenient.
@@ -180,7 +180,7 @@ Property | Description
 -------- | -------------
 `field` | The property from the object in the list to display in the body of the grid (unless otherwise overridden via the `get` function, explained below). In cases where `columns` is passed an object, the key of each property represents the field name, and thus this property is normally ommitted.
 `label` | The label to show in the header of the grid. Defaults to the value of `field`.
-`className` | A CSS class to assign to the cells in the column.  If unspecified, a default class name of the form `field-<field>` is used, where `<field>` is the value of the `field` property.
+`className` | CSS class(es) to assign to the cells in the column.  The value of this property may be a string to apply equally to all cells in the column, or a function which is passed the item for each row (or `undefined` for the header row) and should return a string.  In either case, multiple classes may be specified space-delimited.  In addition, a class in the format `field-<field>` is added if the column has a `field` defined.
 `id` | The id of the column; normally this is determined automatically from the keys or indices in the `columns` object or array.
 `sortable` | Indicates whether or not the grid should allow sorting by values in this field, by clicking on the column's header cell. Defaults to `true`. Note that it is always possible to programmatically sort a Grid by a given field by calling `set("sort", property, descending)` regardless of`sortable` status or even visible presence in the Grid altogether.
 `get(item)` | An optional function that, given a data item, will return the value to render in the cell.
