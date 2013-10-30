@@ -18,6 +18,25 @@ require(["dgrid/List"], function(List){
 The base List class (inherited by all other classes) exposes specific methods
 and maintains the various key DOM / property references.
 
+### Constructor
+
+As seen in the example above, the `List` constructor (as well any derivative
+dgrid constructors, e.g. `Grid`, `OnDemandGrid`, etc.) can accept 2 properties:
+an object containing initial properties to set on the instance, and a DOM node
+or string referencing a DOM node's ID (the `srcNodeRef`).
+If a `srcNodeRef` is provided, the given DOM node will become the instance's
+`domNode`; otherwise the instance will need to be placed into the document manually.
+
+Each dgrid instance's `domNode` is given a unique ID, based on one of the
+following criteria:
+
+* If a `srcNodeRef` was provided and has an ID, this ID will be used
+* If an `id` was specified in the arguments object, that will be used
+* Otherwise, an ID will be automatically generated, in the form `dgrid_<number>`
+
+It is important to note that DOM node IDs are not allowed to contain spaces;
+therefore, one should never include spaces in the `id` property.
+
 ### Property Summary
 
 Property | Description
