@@ -178,7 +178,7 @@ the following properties (all are optional):
 
 Property | Description
 -------- | -------------
-`field` | The property from the object in the list to display in the body of the grid (unless otherwise overridden via the `get` function, explained below). In cases where `columns` is passed an object, the key of each property represents the field name, and thus this property is normally ommitted.
+`field` | The property from the object in the list to display in the body of the grid (unless otherwise overridden via the `get` function, explained below). In cases where `columns` is passed an object, the key of each property represents the field name, and thus this property is normally omitted.
 `label` | The label to show in the header of the grid. Defaults to the value of `field`.
 `className` | CSS class(es) to assign to the cells in the column.  The value of this property may be a string to apply equally to all cells in the column, or a function which is passed the item for each row (or `undefined` for the header row) and should return a string.  In either case, multiple classes may be specified space-delimited.  In addition, a class in the format `field-<field>` is added if the column has a `field` defined.
 `id` | The id of the column; normally this is determined automatically from the keys or indices in the `columns` object or array.
