@@ -73,7 +73,7 @@ Property | Description
 `pagingDelay` | Specifies the number of milliseconds to debounce or throttle scroll handler calls (and thus also potential store requests); default is `15`.
 `keepScrollPosition` | Whether to attempt preserving scroll position by default on all `refresh` operations (including sort); defaults to `false`.  This can also be set per-refresh by passing an object with a `keepScrollPosition` property to the `refresh` function.
 
-_Inherited from \_StoreMixin_
+*Inherited from _StoreMixin*
 
 Property | Description
 -------- | -----------
@@ -90,7 +90,7 @@ Method | Description
 ------ | -----------
 `refresh(options)` | Clears the grid and re-queries the store for data.  If `keepScrollPosition` is `true` on either the instance or the `options` passed to `refresh`, an attempt will be made to preserve the current scroll position.  OnDemandList returns a promise from `refresh`, which resolves when items in view finish rendering.  The promise resolves with the QueryResults that were rendered.
 
-_Inherited from \_StoreMixin_
+*Inherited from _StoreMixin*
 
 Method | Description
 ------ | -----------
