@@ -5,10 +5,10 @@ organization, so visual styling should be controlled through CSS.
 
 The Grid module creates classes based on the field names and column IDs of the columns
 defined, following the conventions `field-<field-name>` and `dgrid-column-<column-id>`.
-(If a `className` is specified in a column definition, it is used in place of
-`field-<field-name>`.)
+You can also explicitly define one or more classes via the `className` property,
+in which case it is applied in addition to `field-<field-name>`.
 
-For example, you could define a grid and CSS for it like so:
+For example, you could define a grid and style it like so:
 
 ```html
 <style>
@@ -31,6 +31,37 @@ For example, you could define a grid and CSS for it like so:
         grid.renderArray(someData);
     });
 </script>
+```
+
+## Styling Grid Rows
+
+While the column definition provides mechanisms for adding classes to individual
+columns, there is no similar construct at the row level.  However, it is possible
+to add classes to rows by aspecting `renderRow`.
+
+In Dojo 1.8 and newer, you can achieve this using `aspect.after` - when its
+`receiveArguments` argument is `false` (the default), it passes the original
+arguments object as a second parameter to the advising function, allowing access
+to the original object:
+
+```js
+aspect.after(grid, "renderRow", function(row, args) {
+  // Add classes to `row` based on `args[0]` here
+  return row;
+});
+```
+
+In Dojo 1.7, you need to use `aspect.around`, in order to have access to both the
+incoming object and the resulting row node:
+
+```js
+aspect.around(grid, "renderRow", function(original) {
+  return function(object) {
+    var row = original.apply(this, arguments);
+    // Add classes to `row` based on `object` here
+    return row;
+  };
+});
 ```
 
 ## Skinning dgrid Components
