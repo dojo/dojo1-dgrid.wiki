@@ -11,7 +11,7 @@ the row level (`false`).
 require([
     "dojo/_base/declare", "dgrid/OnDemandGrid", "dgrid/Keyboard"
 ], function(declare, OnDemandGrid, Keyboard){
-    var grid = declare([OnDemandGrid, Keyboard])({
+    var grid = new (declare([OnDemandGrid, Keyboard]))({
         pageSkip: 20,
         cellNavigation: false
     }, "grid");

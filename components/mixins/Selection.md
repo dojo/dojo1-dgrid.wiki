@@ -8,7 +8,7 @@ which will possess a `rows` property containing an array of Row objects (with
 require([
     "dojo/_base/declare", "dgrid/OnDemandGrid", "dgrid/Selection"
 ], function(declare, OnDemandGrid, Selection){
-    var grid = declare([OnDemandGrid, Selection])({
+    var grid = new (declare([OnDemandGrid, Selection]))({
         selectionMode: "single",
         // ...
     }, "grid");

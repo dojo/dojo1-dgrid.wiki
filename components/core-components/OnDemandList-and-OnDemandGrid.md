@@ -5,8 +5,8 @@ scrolls through the list. This provides a seamless, intuitive interface for
 viewing large sets of data in scalable manner.
 
 ```js
-require(["dgrid/OnDemandList", "put-selector/put"], function(List, put){
-    var list = new List({
+require(["dgrid/OnDemandList", "put-selector/put"], function(OnDemandList, put){
+    var list = new OnDemandList({
         store: myStore, // a Dojo object store
         renderRow: function(object, options){
             // Override renderRow to accommodate store items
@@ -21,8 +21,8 @@ require(["dgrid/OnDemandList", "put-selector/put"], function(List, put){
 This module is simply the composition of [[Grid]] and OnDemandList. For example:
 
 ```js
-define(["dgrid/OnDemandGrid"], function(Grid){
-    grid = new Grid({
+define(["dgrid/OnDemandGrid"], function(OnDemandGrid){
+    grid = new OnDemandGrid({
         store: myStore, // a Dojo object store
         columns: [
             {label: "Column 1", field: "col1", sortable: false},
