@@ -53,3 +53,14 @@ The default `renderCell` logic, as well as the logic within the `editor` and
 If a custom `renderCell` function is specified, however, it will override the
 default logic which is responsible for honoring `formatter`, and thus the custom
 `renderCell` logic will take precedence.
+
+## Note on Observable Stores
+
+dgrid 0.3.13 contains updates to remediate issues with `dojo/store/Observable`
+dropping items at the boundaries of paged result sets when they are modified,
+and ignoring items added at the end of the grid.
+
+After those fixes, however, you may encounter another quirk where items are
+always moved to the end of the grid when they are updated.  This issue happens
+specifically if you have not specified a `sort` order, and can be avoided by
+specifying one.
