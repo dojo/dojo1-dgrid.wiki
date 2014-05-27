@@ -1,12 +1,3 @@
-Extension modules are simply additional mixins which dwell outside of dgrid's core
-feature set.  Extensions live in the `extensions` subdirectory; their tests and
-css/image resources also live under respective `test/extensions` and
-`css/extensions` subdirectories.
+The dgrid documentation has moved into the repository, to allow documenting multiple versions.
 
-* [[ColumnReorder]]
-* [[ColumnResizer]]
-* [[ColumnHider]]
-* [[CompoundColumns]]
-* [[Pagination]]
-* [[DijitRegistry]]
-* [[DnD]]
+[View this page in the repository](https://github.com/SitePen/dgrid/tree/v0.3.15/doc/components/extensions)

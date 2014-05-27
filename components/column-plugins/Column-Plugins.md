@@ -1,8 +1,3 @@
-Column plugin modules define plugins designed for individual columns of a grid.
-Each of these modules returns a function (*not* a constructor); the function is
-designed to be passed a column definition object (and possibly other arguments),
-yielding a (modified) column definition object.
+The dgrid documentation has moved into the repository, to allow documenting multiple versions.
 
-* [[editor]]
-* [[tree]]
-* [[selector]]
+[View this page in the repository](https://github.com/SitePen/dgrid/tree/v0.3.15/doc/components/column-plugins)

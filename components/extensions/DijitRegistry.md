@@ -1,20 +1,3 @@
-The DijitRegistry extension adds a couple of considerations for working with
-Dijit, particularly useful when a dgrid instance is to live inside of a Dijit
-layout widget. Its primary purpose is to add dgrid instances to the Dijit
-registry, as well as provide a couple of methods and properties which Dijit
-widgets will generally expect to exist.
+The dgrid documentation has moved into the repository, to allow documenting multiple versions.
 
-```js
-require([
-    "dojo/_base/declare", "dgrid/OnDemandGrid", "dgrid/extensions/DijitRegistry"
-], function(declare, OnDemandGrid, DijitRegistry){
-    var grid = new (declare([OnDemandGrid, DijitRegistry]))({
-        store: myStore,
-        columns: myColumns
-    }, "grid");
-});
-```
-
-## Usage
-
-See [[Working with Widgets]] for more information.
+[View this page in the repository](https://github.com/SitePen/dgrid/blob/v0.3.15/doc/components/extensions/DijitRegistry.md)

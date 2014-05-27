@@ -1,6 +1,3 @@
-dgrid's primary components fall into the following top-level modules:
+The dgrid documentation has moved into the repository, to allow documenting multiple versions.
 
-* [[List]]
-* [[Grid]]
-* [[GridFromHtml]]
-* [[OnDemandList and OnDemandGrid]]
+[View this page in the repository](https://github.com/SitePen/dgrid/tree/v0.3.15/doc/components/core-components)

@@ -1,6 +1,3 @@
-dgrid includes a few modules under the `util` directory, which provide common
-utilities.
+The dgrid documentation has moved into the repository, to allow documenting multiple versions.
 
-* [[mouse]]
-* [[touch]]
-* [[misc]]
+[View this page in the repository](https://github.com/SitePen/dgrid/tree/v0.3.15/doc/components/utilities)

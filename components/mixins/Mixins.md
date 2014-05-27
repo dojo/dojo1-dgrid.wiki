@@ -1,6 +1,3 @@
-Mixin modules can be used to add extra functionality to a list or grid. To use these, simply add the module as a mixin in a dojo.declare inheritance chain. 
+The dgrid documentation has moved into the repository, to allow documenting multiple versions.
 
-* [[ColumnSet]]
-* [[Selection]]
-* [[CellSelection]]
-* [[KeyBoard]]
+[View this page in the repository](https://github.com/SitePen/dgrid/tree/v0.3.15/doc/components/mixins)
