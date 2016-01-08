@@ -1,3 +1,3 @@
 The dgrid documentation has moved into the repository, to allow documenting multiple versions.
 
-[View this page in the repository](https://github.com/SitePen/dgrid/tree/v0.3.15/doc/components/utilities)
+[View this page in the repository](https://github.com/SitePen/dgrid/tree/master/doc/components/utilities)
